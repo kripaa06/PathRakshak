@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/bg_card"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvDeclineTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Why are you declining this mission?"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tvDeclineWarning"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="⚠️ Declining dispatches will audit your account and decrease your reliability score."
+        android:textColor="@color/severity_critical"
+        android:textSize="12sp"
+        android:layout_marginBottom="16dp" />
+
+    <RadioGroup
+        android:id="@+id/rgDeclineReasons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp">
+
+        <RadioButton
+            android:id="@+id/rbBusy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Busy with another task"
+            android:textColor="@color/white"
+            android:buttonTint="@color/accent_cyan"
+            android:layout_marginBottom="4dp"/>
+
+        <RadioButton
+            android:id="@+id/rbEmergency"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Emergency"
+            android:textColor="@color/white"
+            android:buttonTint="@color/accent_cyan"
+            android:layout_marginBottom="4dp"/>
+
+        <RadioButton
+            android:id="@+id/rbVehicle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vehicle Issue"
+            android:textColor="@color/white"
+            android:buttonTint="@color/accent_cyan"
+            android:layout_marginBottom="4dp"/>
+
+        <RadioButton
+            android:id="@+id/rbAssigned"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Already Assigned"
+            android:textColor="@color/white"
+            android:buttonTint="@color/accent_cyan"
+            android:layout_marginBottom="4dp"/>
+
+        <RadioButton
+            android:id="@+id/rbOther"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Other (Please specify)"
+            android:textColor="@color/white"
+            android:buttonTint="@color/accent_cyan" />
+    </RadioGroup>
+
+    <!-- Specific reason input -->
+    <EditText
+        android:id="@+id/etDeclineReasonOther"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_input_field"
+        android:hint="Type reason here..."
+        android:textColorHint="@color/text_dim"
+        android:textColor="@color/white"
+        android:paddingHorizontal="12dp"
+        android:textSize="13sp"
+        android:singleLine="true"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <Button
+            android:id="@+id/btnDialogCancel"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:textColor="@color/text_secondary" />
+
+        <Button
+            android:id="@+id/btnDialogConfirm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Submit"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:backgroundTint="@color/severity_critical"
+            app:cornerRadius="8dp"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+</LinearLayout>

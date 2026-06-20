@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Basic Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Primary Branding -->
+    <color name="primary_navy">#0B1528</color>
+    <color name="primary_navy_light">#0F213A</color>
+    <color name="primary_navy_dark">#020617</color>
+    <color name="accent_cyan">#00F5D4</color>
+    <color name="accent_cyan_dark">#00D2FF</color>
+    <color name="accent_blue">#1E70FF</color>
+    <color name="accent_blue_glow">#0033AA</color>
+    
+    <!-- UI Surfaces -->
+    <color name="bg_dark">#030712</color>
+    <color name="bg_card">#0B1528</color>
+    <color name="bg_card_surface">#0F213A</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_dim">#64748B</color>
+    <color name="divider">#1E293B</color>
+    
+    <!-- Severity Codes -->
+    <color name="severity_critical">#EF4444</color>
+    <color name="severity_high">#F59E0B</color>
+    <color name="severity_medium">#EAB308</color>
+    <color name="severity_low">#10B981</color>
+    
+    <!-- Overlay & Status Colors -->
+    <color name="green_accent">#10B981</color>
+    <color name="blue_pulse">#3B82F6</color>
+    <color name="duty_on">#10B981</color>
+    <color name="duty_off">#EF4444</color>
+</resources>
