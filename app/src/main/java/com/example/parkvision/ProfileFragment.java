@@ -21,6 +21,9 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import android.util.Log;
 
 public class ProfileFragment extends Fragment {
 
@@ -118,6 +121,9 @@ public class ProfileFragment extends Fragment {
         updateLanguageUI(view);
         updateThemeUI(view);
 
+        String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+        loadOfficerProfile(view, badgeId);
+
         return view;
     }
 
@@ -204,5 +210,68 @@ public class ProfileFragment extends Fragment {
         if (tvPushNotificationsLabel != null) tvPushNotificationsLabel.setTextColor(textColor);
         if (tvBackgroundGpsLabel != null) tvBackgroundGpsLabel.setTextColor(textColor);
         if (tvLanguageLabel != null) tvLanguageLabel.setTextColor(textColor);
+    }
+
+    private void loadOfficerProfile(final View view, final String badgeId) {
+        if (getActivity() == null) return;
+        
+        NetworkClient.getInstance().getOfficers(new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                try {
+                    JSONArray arr = new JSONArray(response);
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject obj = arr.getJSONObject(i);
+                        String dbBadgeId = obj.getString("badge_id");
+                        if (badgeId.equalsIgnoreCase(dbBadgeId)) {
+                            String name = obj.getString("name");
+                            String rank = obj.getString("rank");
+                            String station = obj.getString("station");
+                            String status = obj.getString("status");
+                            
+                            // Bind to UI
+                            TextView tvProfileOfficerName = view.findViewById(R.id.tvProfileOfficerName);
+                            TextView tvProfileOfficerId = view.findViewById(R.id.tvProfileOfficerId);
+                            TextView tvProfileOfficerSub = view.findViewById(R.id.tvProfileOfficerSub);
+                            TextView tvCurrentStatusBadge = view.findViewById(R.id.tvCurrentStatusBadge);
+                            
+                            android.content.SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+                            boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+                            
+                            if (tvProfileOfficerName != null) {
+                                tvProfileOfficerName.setText(isKannada ? "ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true) : "Officer " + name);
+                            }
+                            if (tvProfileOfficerId != null) {
+                                tvProfileOfficerId.setText((isKannada ? "ಐಡಿ: " : "ID: ") + badgeId);
+                            }
+                            if (tvProfileOfficerSub != null) {
+                                String displayRank = isKannada ? TranslationUtils.translate(rank, true) : rank;
+                                String displayStation = isKannada ? TranslationUtils.translate(station, true) : station;
+                                tvProfileOfficerSub.setText(displayRank + "\n" + displayStation);
+                            }
+                            if (tvCurrentStatusBadge != null) {
+                                String localizedStatus = status;
+                                if ("Available".equalsIgnoreCase(status)) {
+                                    localizedStatus = isKannada ? "ಲಭ್ಯವಿದೆ" : "AVAILABLE";
+                                } else if ("Off Duty".equalsIgnoreCase(status)) {
+                                    localizedStatus = isKannada ? "ಕರ್ತವ್ಯದಿಂದ ಹೊರಗೆ" : "OFF DUTY";
+                                } else if ("Busy".equalsIgnoreCase(status)) {
+                                    localizedStatus = isKannada ? "ನಿರತ" : "BUSY";
+                                }
+                                tvCurrentStatusBadge.setText(localizedStatus);
+                            }
+                            break;
+                        }
+                    }
+                } catch (Exception e) {
+                    Log.e("ProfileFragment", "Error parsing officers: " + e.getMessage());
+                }
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Log.e("ProfileFragment", "Failed to fetch profile: " + error);
+            }
+        });
     }
 }

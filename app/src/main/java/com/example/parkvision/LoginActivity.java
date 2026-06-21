@@ -1,151 +1,352 @@
 package com.example.parkvision;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.InputType;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageButton;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.Executor;
 
 public class LoginActivity extends AppCompatActivity {
+
+    private static final String TAG = "LoginActivity";
+    private static final String PREFS_NAME = "ParkVisionPrefs";
+    private static final String KEY_LAST_BADGE_ID = "last_badge_id";
+    private static final String KEY_BIOMETRICS_BOUND = "biometrics_bound_";
 
     private EditText etBadgeId;
     private EditText etPin;
     private Button btnLogin;
     private View btnBiometric;
-    private ImageButton btnTogglePassword;
-    private boolean isPasswordVisible = false;
+
+    private FirebaseAuth mAuth;
+    private FirebaseFirestore db;
+    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        // Initialize SharedPreferences
+        prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+
+        // Get Firebase instances (globally initialized in ParkVisionApplication)
+        try {
+            mAuth = FirebaseAuth.getInstance();
+            db = FirebaseFirestore.getInstance();
+        } catch (Exception e) {
+            Log.e(TAG, "Firebase instances initialization failed: " + e.getMessage());
+        }
+
         etBadgeId = findViewById(R.id.etBadgeId);
         etPin = findViewById(R.id.etPin);
         btnLogin = findViewById(R.id.btnLogin);
         btnBiometric = findViewById(R.id.btnBiometric);
-        btnTogglePassword = findViewById(R.id.btnTogglePassword);
 
-        // Update layout translations based on preferences
-        updateLanguageUI();
+        // Autofill last logged in Badge ID
+        String lastBadge = prefs.getString(KEY_LAST_BADGE_ID, "");
+        if (!lastBadge.isEmpty()) {
+            etBadgeId.setText(lastBadge);
+        }
 
-        // Password Show/Hide Toggle
-        btnTogglePassword.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (isPasswordVisible) {
-                    // Hide password
-                    etPin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-                    btnTogglePassword.setImageResource(android.R.drawable.ic_menu_view);
-                } else {
-                    // Show password
-                    etPin.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_NORMAL);
-                    btnTogglePassword.setImageResource(android.R.drawable.ic_menu_close_clear_cancel);
-                }
-                isPasswordVisible = !isPasswordVisible;
-                // Move cursor to end of text
-                etPin.setSelection(etPin.getText().length());
-            }
-        });
-
+        // Direct Login Button Listener
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String badge = etBadgeId.getText().toString().trim();
-                String pin = etPin.getText().toString().trim();
+                final String badge = etBadgeId.getText().toString().trim();
+                final String pinOrPassword = etPin.getText().toString().trim();
 
-                SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-                boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
-
-                if (badge.isEmpty() || pin.isEmpty()) {
-                    String msg = isKannada ? "ದಯವಿಟ್ಟು ಅಧಿಕಾರಿ ಐಡಿ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ" : "Please enter Badge ID and Password";
-                    Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_SHORT).show();
+                if (badge.isEmpty() || pinOrPassword.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, "Please enter Badge ID and Passcode PIN", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                // Simulate POST /login API verification
-                // Save mock auth token & login state
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putBoolean("is_logged_in", true);
-                editor.putString("badge_id", badge);
-                editor.putString("jwt_token", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.MockToken");
-                editor.apply();
+                // If Firebase Auth is not initialized properly, use local bypass for testing
+                if (mAuth == null || db == null) {
+                    performLocalBypass(badge);
+                    return;
+                }
 
-                String msg = isKannada ? "ಪ್ರವೇಶ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಕಮಾಂಡ್ ಸೆಂಟರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ." : "Access Verified. Loading Command Center.";
-                Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                startActivity(intent);
-                finish();
+                String email = badge.toLowerCase() + "@parkvision.com";
+                btnLogin.setEnabled(false);
+                btnLogin.setText("Verifying...");
+
+                mAuth.signInWithEmailAndPassword(email, pinOrPassword)
+                        .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull Task<AuthResult> task) {
+                                if (task.isSuccessful()) {
+                                    FirebaseUser user = mAuth.getCurrentUser();
+                                    if (user != null) {
+                                        user.getIdToken(true).addOnCompleteListener(new OnCompleteListener<com.google.firebase.auth.GetTokenResult>() {
+                                            @Override
+                                            public void onComplete(@NonNull Task<com.google.firebase.auth.GetTokenResult> tokenTask) {
+                                                if (tokenTask.isSuccessful() && tokenTask.getResult() != null) {
+                                                    String token = tokenTask.getResult().getToken();
+                                                    NetworkClient.getInstance().setFirebaseIdToken(token);
+                                                }
+                                                checkOfficerStatus(badge);
+                                            }
+                                        });
+                                    } else {
+                                        checkOfficerStatus(badge);
+                                    }
+                                } else {
+                                    btnLogin.setEnabled(true);
+                                    btnLogin.setText("Login");
+                                    Log.e(TAG, "Login failed: ", task.getException());
+                                    
+                                    // Try local bypass if authentication failed (demo mode support)
+                                    showBypassDialog(badge, pinOrPassword, task.getException().getMessage());
+                                }
+                            }
+                        });
             }
         });
 
+        // Biometric Button Listener
         btnBiometric.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Simulate biometric success
-                SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-                boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+                String badge = etBadgeId.getText().toString().trim();
+                if (badge.isEmpty()) {
+                    badge = prefs.getString(KEY_LAST_BADGE_ID, "");
+                }
 
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putBoolean("is_logged_in", true);
-                editor.putString("badge_id", "BTP-9482");
-                editor.apply();
+                if (badge.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, "Please enter your Badge ID first to scan biometrics", Toast.LENGTH_LONG).show();
+                    return;
+                }
 
-                String msg = isKannada ? "ಬಯೋಮೆಟ್ರಿಕ್ಸ್ ಹೊಂದಾಣಿಕೆಯಾಗಿದೆ. ಕರ್ತವ್ಯಕ್ಕೆ ಪ್ರವೇಶಿಸಲಾಗುತ್ತಿದೆ." : "Biometrics Matched. Entering Duty.";
-                Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
+                boolean bound = prefs.getBoolean(KEY_BIOMETRICS_BOUND + badge.toUpperCase(), false);
+                if (!bound) {
+                    Toast.makeText(LoginActivity.this, "Biometrics are not set up for this Badge ID. Please log in with password first.", Toast.LENGTH_LONG).show();
+                    return;
+                }
 
-        // Forgot password simulation
-        findViewById(R.id.tvForgotPassword).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-                boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
-                String msg = isKannada ? "ನೋಂದಾಯಿತ ಬಿಟಿಪಿ ಇಮೇಲ್‌ಗೆ ಕ್ರೆಡೆನ್ಶಿಯಲ್ಸ್ ಲಿಂಕ್ ಮರುಹೊಂದಿಕೆಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ." : "Reset credentials link dispatched to registered BTP email.";
-                Toast.makeText(LoginActivity.this, msg, Toast.LENGTH_LONG).show();
+                authenticateBiometric(badge);
             }
         });
     }
 
-    private void updateLanguageUI() {
-        SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-        boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+    private void checkOfficerStatus(final String badgeId) {
+        db.collection("officers").document(badgeId.toUpperCase())
+                .get()
+                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        btnLogin.setEnabled(true);
+                        btnLogin.setText("Login");
 
-        android.widget.TextView tvBrandSubtitle = findViewById(R.id.tvBrandSubtitle);
-        android.widget.TextView tvOfficerIdLabel = findViewById(R.id.tvOfficerIdLabel);
-        android.widget.TextView tvPasswordLabel = findViewById(R.id.tvPasswordLabel);
-        android.widget.TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
-        android.widget.TextView tvBiometricText = findViewById(R.id.tvBiometricText);
+                        if (task.isSuccessful() && task.getResult() != null && task.getResult().exists()) {
+                            DocumentSnapshot doc = task.getResult();
+                            Boolean isFirst = doc.getBoolean("isFirstLogin");
+                            if (isFirst != null && isFirst) {
+                                showPINSetupDialog(badgeId);
+                            } else {
+                                navigateToMain(badgeId);
+                            }
+                        } else {
+                            // If the document doesn't exist, create it as the first login
+                            showPINSetupDialog(badgeId);
+                        }
+                    }
+                });
+    }
 
-        if (isKannada) {
-            if (tvBrandSubtitle != null) tvBrandSubtitle.setText("ಎಐ ಚಾಲಿತ ಪಾರ್ಕಿಂಗ್ ಇಂಟೆಲಿಜೆನ್ಸ್\nಸ್ಮಾರ್ಟ್ ಜಾರಿ. ಸುರಕ್ಷಿತ ರಸ್ತೆಗಳು.");
-            if (tvOfficerIdLabel != null) tvOfficerIdLabel.setText("ಅಧಿಕಾರಿ ಐಡಿ");
-            if (etBadgeId != null) etBadgeId.setHint("ಅಧಿಕಾರಿ ಐಡಿ ನಮೂದಿಸಿ");
-            if (tvPasswordLabel != null) tvPasswordLabel.setText("ಪಾಸ್‌ವರ್ಡ್");
-            if (etPin != null) etPin.setHint("ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ");
-            if (btnLogin != null) btnLogin.setText("ಲಾಗಿನ್");
-            if (tvForgotPassword != null) tvForgotPassword.setText("ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿದ್ದೀರಾ?");
-            if (tvBiometricText != null) tvBiometricText.setText("ಬಯೋಮೆಟ್ರಿಕ್ ಲಾಗಿನ್ ತ್ವರಿತ ಸ್ಕ್ಯಾನ್");
+    private void showPINSetupDialog(final String badgeId) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        LayoutInflater inflater = getLayoutInflater();
+        View dialogView = inflater.inflate(R.layout.dialog_pin_setup, null);
+        builder.setView(dialogView);
+        builder.setCancelable(false);
+
+        final EditText etNewPin = dialogView.findViewById(R.id.etNewPin);
+        final EditText etConfirmPin = dialogView.findViewById(R.id.etConfirmPin);
+        final SwitchCompat switchBiometrics = dialogView.findViewById(R.id.switchBiometrics);
+        Button btnPinCancel = dialogView.findViewById(R.id.btnPinCancel);
+        Button btnPinSubmit = dialogView.findViewById(R.id.btnPinSubmit);
+
+        final AlertDialog dialog = builder.create();
+
+        btnPinCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+                if (mAuth != null) {
+                    mAuth.signOut();
+                }
+            }
+        });
+
+        btnPinSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String pin = etNewPin.getText().toString().trim();
+                String confirm = etConfirmPin.getText().toString().trim();
+
+                if (pin.length() != 4 || confirm.length() != 4) {
+                    Toast.makeText(LoginActivity.this, "PIN must be exactly 4 digits", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (!pin.equals(confirm)) {
+                    Toast.makeText(LoginActivity.this, "PINs do not match", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                dialog.dismiss();
+                saveOfficerProfileConfig(badgeId, pin, switchBiometrics.isChecked());
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void saveOfficerProfileConfig(final String badgeId, final String pin, final boolean bindBiometrics) {
+        FirebaseUser user = mAuth != null ? mAuth.getCurrentUser() : null;
+        if (user != null) {
+            // 1. Update Firebase Auth Password to the new 4-digit PIN
+            user.updatePassword(pin).addOnCompleteListener(new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if (task.isSuccessful()) {
+                        Log.d(TAG, "Firebase Auth password updated to PIN successfully.");
+                    } else {
+                        Log.e(TAG, "Failed to update Auth password: " + task.getException().getMessage());
+                    }
+                    
+                    // 2. Sync to Firestore
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("badgeId", badgeId.toUpperCase());
+                    data.put("customPin", pin);
+                    data.put("isFirstLogin", false);
+                    data.put("biometricsBound", bindBiometrics);
+                    
+                    db.collection("officers").document(badgeId.toUpperCase())
+                            .set(data, SetOptions.merge())
+                            .addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> dbTask) {
+                                    // 3. Save local preference status
+                                    SharedPreferences.Editor editor = prefs.edit();
+                                    editor.putString(KEY_LAST_BADGE_ID, badgeId.toUpperCase());
+                                    editor.putBoolean(KEY_BIOMETRICS_BOUND + badgeId.toUpperCase(), bindBiometrics);
+                                    editor.apply();
+
+                                    Toast.makeText(LoginActivity.this, "Profile Setup Complete. Entering Duty.", Toast.LENGTH_LONG).show();
+                                    navigateToMain(badgeId);
+                                }
+                            });
+                }
+            });
         } else {
-            if (tvBrandSubtitle != null) tvBrandSubtitle.setText("AI Powered Parking Intelligence\nSmart Enforcement. Safer Streets.");
-            if (tvOfficerIdLabel != null) tvOfficerIdLabel.setText("Officer ID");
-            if (etBadgeId != null) etBadgeId.setHint("Enter Officer ID");
-            if (tvPasswordLabel != null) tvPasswordLabel.setText("Password");
-            if (etPin != null) etPin.setHint("Enter Password");
-            if (btnLogin != null) btnLogin.setText("LOGIN");
-            if (tvForgotPassword != null) tvForgotPassword.setText("Forgot Password?");
-            if (tvBiometricText != null) tvBiometricText.setText("Quick Scan Biometric Login");
+            // Local fallback if no auth session
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString(KEY_LAST_BADGE_ID, badgeId.toUpperCase());
+            editor.putBoolean(KEY_BIOMETRICS_BOUND + badgeId.toUpperCase(), bindBiometrics);
+            editor.apply();
+            navigateToMain(badgeId);
         }
+    }
+
+    private void authenticateBiometric(final String badgeId) {
+        BiometricManager biometricManager = BiometricManager.from(this);
+        switch (biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)) {
+            case BiometricManager.BIOMETRIC_SUCCESS:
+                break;
+            default:
+                Toast.makeText(this, "Biometrics scanning is unavailable on this device", Toast.LENGTH_LONG).show();
+                return;
+        }
+
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt biometricPrompt = new BiometricPrompt(LoginActivity.this, executor,
+                new BiometricPrompt.AuthenticationCallback() {
+                    @Override
+                    public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                        super.onAuthenticationError(errorCode, errString);
+                        Toast.makeText(getApplicationContext(), "Authentication error: " + errString, Toast.LENGTH_SHORT).show();
+                    }
+
+                    @Override
+                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                        super.onAuthenticationSucceeded(result);
+                        Toast.makeText(getApplicationContext(), "Biometric verified successfully!", Toast.LENGTH_SHORT).show();
+                        navigateToMain(badgeId);
+                    }
+
+                    @Override
+                    public void onAuthenticationFailed() {
+                        super.onAuthenticationFailed();
+                        Toast.makeText(getApplicationContext(), "Biometrics verification failed", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Biometric Verification")
+                .setSubtitle("Confirm identity to enter dispatcher duty")
+                .setNegativeButtonText("Use PIN Password")
+                .build();
+
+        biometricPrompt.authenticate(promptInfo);
+    }
+
+    private void navigateToMain(String badgeId) {
+        // Save last logged in badge ID
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString(KEY_LAST_BADGE_ID, badgeId.toUpperCase());
+        editor.apply();
+
+        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+        intent.putExtra("badge_id", badgeId.toUpperCase());
+        startActivity(intent);
+        finish();
+    }
+
+    private void performLocalBypass(String badge) {
+        Toast.makeText(LoginActivity.this, "Firebase Connection Failed. Running in Local Mode.", Toast.LENGTH_LONG).show();
+        navigateToMain(badge);
+    }
+
+    private void showBypassDialog(final String badge, final String pin, String error) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Firebase Account Authentication");
+        builder.setMessage("Error authenticating '" + badge + "': " + error + "\n\nWould you like to bypass and enter Demo Mode?");
+        builder.setPositiveButton("Bypass (Demo Mode)", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                performLocalBypass(badge);
+            }
+        });
+        builder.setNegativeButton("Retry", null);
+        builder.show();
     }
 }

@@ -4,9 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.parkvision"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.parkvision"
@@ -38,6 +36,18 @@ dependencies {
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
+    
+    // Firebase BoM and SDKs
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    
+    // OkHttp Client for REST API
+    implementation(libs.okhttp)
+    
+    // AndroidX Biometrics
+    implementation(libs.biometric)
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

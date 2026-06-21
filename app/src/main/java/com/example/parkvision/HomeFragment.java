@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
@@ -20,6 +21,15 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.Calendar;
 
@@ -377,10 +387,41 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    private void updateDutyStatus(String status) {
+    private void updateDutyStatus(final String status) {
         if (getContext() == null || getActivity() == null) return;
         SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
         boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+        final String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+
+        // Sync with Node.js Express backend status
+        String prismaStatus = "AVAILABLE".equals(status) ? "Available" : "Off Duty";
+        NetworkClient.getInstance().updateStatus(prismaStatus, new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                Log.d("HomeFragment", "Status updated on backend: " + response);
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Log.e("HomeFragment", "Failed to update status on backend: " + error);
+            }
+        });
+
+        // Sync status to Firestore
+        try {
+            FirebaseFirestore.getInstance().collection("officers").document(badgeId.toUpperCase())
+                    .update("onDuty", "AVAILABLE".equals(status))
+                    .addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()) {
+                                Log.d("HomeFragment", "Firestore duty status synced.");
+                            }
+                        }
+                    });
+        } catch (Exception e) {
+            Log.e("HomeFragment", "Firestore update failed", e);
+        }
 
         // Update UI
         updateDutyStatusUI(status);
@@ -406,34 +447,20 @@ public class HomeFragment extends Fragment {
 
     private void showAIInsightsDialog() {
         if (getContext() == null || getActivity() == null) return;
-        SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-        boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+        final SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), android.R.style.Theme_DeviceDefault_Dialog_NoActionBar);
+        final AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), android.R.style.Theme_DeviceDefault_Dialog_NoActionBar);
         
-        TextView title = new TextView(getContext());
+        final TextView title = new TextView(getContext());
         title.setText(isKannada ? "🧠 AI ಸಂಚಾರ ಒಳನೋಟಗಳ ಪೋರ್ಟಲ್" : "🧠 AI Traffic Insights Portal");
         title.setTextSize(18f);
         title.setTextColor(Color.WHITE);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setPadding(60, 60, 60, 20);
 
-        TextView content = new TextView(getContext());
-        if (isKannada) {
-            content.setText(
-                    "• ಗರಿಷ್ಠ ಉಲ್ಲಂಘನೆಯ ಸಮಯ:\n  ಸಂಜೆ 5 PM - 7 PM (ಸಂಚಾರ ದಟ್ಟಣೆ ಹೆಚ್ಚು)\n\n" +
-                    "• ಹೆಚ್ಚು ಸಮಸ್ಯಾತ್ಮಕ ವಾಹನ:\n  ಭಾರೀ ಡಬಲ್ ಡೆಕ್ಕರ್ ಬಸ್ (ಲೇನ್ ತಡೆ)\n\n" +
-                    "• ಸಾಮಾನ್ಯ ಉಲ್ಲಂಘನೆ:\n  ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಪಾರ್ಕಿಂಗ್\n\n" +
-                    "• ಅತ್ಯಧಿಕ ಅಪಾಯದ ಜಂಕ್ಷನ್:\n  ಕೆ ಆರ್ ಮಾರ್ಕೆಟ್ ಜಂಕ್ಷನ್ (ತೀವ್ರತೆಯ ಸ್ಕೋರ್: 920)"
-            );
-        } else {
-            content.setText(
-                    "• Peak Violation Time:\n  5 PM - 7 PM (Traffic Congestion High)\n\n" +
-                    "• Most Problematic Vehicle:\n  Heavy Double-Decker Bus (Lane Blockage)\n\n" +
-                    "• Common Violation:\n  Parking on Arterial Main Road\n\n" +
-                    "• Highest Risk Junction:\n  KR Market Junction (Severity Score: 920)"
-            );
-        }
+        final TextView content = new TextView(getContext());
+        content.setText(isKannada ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Loading recommendations Matrix...");
         content.setTextSize(14f);
         content.setTextColor(getContext().getColor(R.color.text_secondary));
         content.setPadding(60, 20, 60, 60);
@@ -447,13 +474,107 @@ public class HomeFragment extends Fragment {
 
         builder.setView(layout);
         builder.setPositiveButton(isKannada ? "ಮುಚ್ಚಿ" : "Dismiss", null);
-        builder.show();
+        final AlertDialog dialog = builder.create();
+        dialog.show();
+
+        NetworkClient.getInstance().getAiRecommendations(new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(final String response) {
+                if (getActivity() == null) return;
+                getActivity().runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            JSONArray arr = new JSONArray(response);
+                            StringBuilder sb = new StringBuilder();
+                            for (int i = 0; i < arr.length(); i++) {
+                                JSONObject obj = arr.getJSONObject(i);
+                                String day = obj.getString("day");
+                                int hour = obj.getInt("hour");
+                                JSONArray preds = obj.getJSONArray("predictions");
+                                for (int j = 0; j < preds.length(); j++) {
+                                    JSONObject p = preds.getJSONObject(j);
+                                    String loc = p.getString("location");
+                                    double sev = p.getDouble("predicted_severity");
+                                    
+                                    String displayLoc = isKannada ? TranslationUtils.translate(loc, true) : loc;
+                                    String displayDay = isKannada ? TranslationUtils.translate(day, true) : day;
+                                    
+                                    sb.append("• ").append(displayDay).append(" @ ").append(hour).append(":00\n");
+                                    sb.append("  ").append(isKannada ? "ಸ್ಥಳ: " : "Location: ").append(displayLoc).append("\n");
+                                    sb.append("  ").append(isKannada ? "ಅಂದಾಜು ತೀವ್ರತೆ: " : "Predicted Severity: ").append(String.format("%.1f", sev)).append("\n\n");
+                                }
+                            }
+                            if (sb.length() == 0) {
+                                content.setText(isKannada ? "ಯಾವುದೇ ಹೊಸ ಒಳನೋಟಗಳಿಲ್ಲ." : "No predictions available currently.");
+                            } else {
+                                content.setText(sb.toString().trim());
+                            }
+                        } catch (Exception e) {
+                            content.setText(isKannada ? "ಒಳನೋಟಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ." : "Failed to parse recommendations.");
+                        }
+                    }
+                });
+            }
+
+            @Override
+            public void onFailure(final String error) {
+                if (getActivity() == null) return;
+                getActivity().runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        content.setText(isKannada ? "ಒಳನೋಟಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ." : "Failed to retrieve insights: " + error);
+                    }
+                });
+            }
+        });
     }
 
     private void loadDatabaseData() {
         if (getContext() == null || mainActivity == null) return;
-        DatabaseHelper db = mainActivity.getDbHelper();
+        final DatabaseHelper db = mainActivity.getDbHelper();
 
+        SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        final String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+        final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+
+        // Fetch profile details from Firestore
+        try {
+            FirebaseFirestore.getInstance().collection("officers").document(badgeId.toUpperCase())
+                    .get()
+                    .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                            if (task.isSuccessful() && task.getResult() != null && task.getResult().exists()) {
+                                DocumentSnapshot doc = task.getResult();
+                                String name = doc.getString("name");
+                                if (name != null && !name.isEmpty()) {
+                                    TextView tvOfficerName = getView() != null ? getView().findViewById(R.id.tvOfficerName) : null;
+                                    if (tvOfficerName != null) {
+                                        tvOfficerName.setText(isKannada ? "ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true) : "Officer " + name);
+                                    }
+                                }
+
+                                Boolean onDutyFirebase = doc.getBoolean("onDuty");
+                                if (onDutyFirebase != null) {
+                                    mainActivity.setOnDuty(onDutyFirebase);
+                                    updateDutyStatusUI(onDutyFirebase ? "AVAILABLE" : "OFF DUTY");
+                                }
+
+                                Long idVal = doc.getLong("id");
+                                int dbId = idVal != null ? idVal.intValue() : 1;
+                                fetchCurrentAssignments(dbId);
+                            } else {
+                                fetchCurrentAssignments(1);
+                            }
+                        }
+                    });
+        } catch (Exception e) {
+            Log.e("HomeFragment", "Firestore load error: ", e);
+            fetchCurrentAssignments(1);
+        }
+
+        // Fetch stats locally
         String resolved = db.getPerformanceValue("violations_resolved");
         tvStatsResolved.setText(resolved);
         tvCompletedCount.setText(String.valueOf(Integer.parseInt(resolved) / 2 + 1));
@@ -467,5 +588,70 @@ public class HomeFragment extends Fragment {
         } else {
             cardAIAlert.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void fetchCurrentAssignments(int officerDbId) {
+        if (getContext() == null || mainActivity == null) return;
+
+        SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+
+        NetworkClient.getInstance().getCurrentAssignments(officerDbId, new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                try {
+                    JSONArray arr = new JSONArray(response);
+                    if (arr.length() > 0) {
+                        JSONObject assignmentObj = arr.getJSONObject(arr.length() - 1); // Get latest assignment
+                        int assignmentId = assignmentObj.getInt("id");
+
+                        // Save assignment_id
+                        SharedPreferences.Editor editor = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE).edit();
+                        editor.putInt("current_assignment_id", assignmentId);
+                        editor.apply();
+
+                        JSONObject hotspotObj = assignmentObj.getJSONObject("hotspot");
+                        String name = hotspotObj.getString("name");
+                        double x = hotspotObj.getDouble("x");
+                        double y = hotspotObj.getDouble("y");
+                        String severity = hotspotObj.getString("severity");
+                        int color = hotspotObj.getInt("color");
+                        String violation = hotspotObj.getString("violation_type");
+                        String vehicle = hotspotObj.getString("vehicle_type");
+                        double impact = hotspotObj.getDouble("impact_score");
+                        String status = hotspotObj.getString("status");
+
+                        InteractiveMapView.Hotspot h = new InteractiveMapView.Hotspot(name, (float)x, (float)y, severity, color, violation, vehicle, impact);
+                        mainActivity.setActiveAssignment(h);
+
+                        // Update AI Alert UI
+                        TextView tvAlertLocationName = getView() != null ? getView().findViewById(R.id.tvAlertLocationName) : null;
+                        TextView tvAlertSeverity = getView() != null ? getView().findViewById(R.id.tvAlertSeverity) : null;
+                        if (tvAlertLocationName != null) {
+                            tvAlertLocationName.setText(TranslationUtils.translate(name, isKannada));
+                        }
+                        if (tvAlertSeverity != null) {
+                            tvAlertSeverity.setText(String.valueOf((int) (impact * 100)));
+                        }
+
+                        if (mainActivity.isOnDuty()) {
+                            cardAIAlert.setVisibility(View.VISIBLE);
+                        } else {
+                            cardAIAlert.setVisibility(View.GONE);
+                        }
+                    } else {
+                        mainActivity.setActiveAssignment(null);
+                        cardAIAlert.setVisibility(View.GONE);
+                    }
+                } catch (Exception e) {
+                    Log.e("HomeFragment", "JSON parse error: ", e);
+                }
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Log.e("HomeFragment", "Failed to fetch assignments: " + error);
+            }
+        });
     }
 }

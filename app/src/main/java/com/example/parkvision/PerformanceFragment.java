@@ -11,6 +11,9 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import android.util.Log;
 
 public class PerformanceFragment extends Fragment {
 
@@ -67,6 +70,7 @@ public class PerformanceFragment extends Fragment {
         });
 
         updateLanguageUI(view);
+        loadPerformanceData(view);
 
         return view;
     }
@@ -193,5 +197,116 @@ public class PerformanceFragment extends Fragment {
             if (tvRemarkTitle != null) tvRemarkTitle.setText("AI Remark");
             if (tvRemarkDesc != null) tvRemarkDesc.setText("\"Officer Arjun demonstrates outstanding performance, high reliability, and excellent public service.\"");
         }
+    }
+
+    private void loadPerformanceData(final View view) {
+        if (getActivity() == null) return;
+
+        android.content.SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        final String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+        final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+
+        NetworkClient.getInstance().getLeaderboard(new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                try {
+                    JSONArray arr = new JSONArray(response);
+                    int userRank = -1;
+                    double userScore = 9.4; // fallback
+                    
+                    // Bind leaderboard rows
+                    TextView tvRow1 = view.findViewById(R.id.tvLeaderboardRow1);
+                    TextView tvRow2 = view.findViewById(R.id.tvLeaderboardRow2);
+                    TextView tvRow3 = view.findViewById(R.id.tvLeaderboardRow3);
+                    TextView tvRowYou = view.findViewById(R.id.tvLeaderboardRowYou);
+
+                    if (arr.length() > 0 && tvRow1 != null) {
+                        JSONObject obj = arr.getJSONObject(0);
+                        String name = obj.getString("name");
+                        double score = obj.getDouble("performance_score");
+                        tvRow1.setText("1. " + (isKannada ? TranslationUtils.translate(name, true) : name) + " - " + String.format("%.0f%%", score * 10));
+                    }
+                    if (arr.length() > 1 && tvRow2 != null) {
+                        JSONObject obj = arr.getJSONObject(1);
+                        String name = obj.getString("name");
+                        double score = obj.getDouble("performance_score");
+                        tvRow2.setText("2. " + (isKannada ? TranslationUtils.translate(name, true) : name) + " - " + String.format("%.0f%%", score * 10));
+                    }
+                    if (arr.length() > 2 && tvRow3 != null) {
+                        JSONObject obj = arr.getJSONObject(2);
+                        String name = obj.getString("name");
+                        double score = obj.getDouble("performance_score");
+                        tvRow3.setText("3. " + (isKannada ? TranslationUtils.translate(name, true) : name) + " - " + String.format("%.0f%%", score * 10));
+                    }
+
+                    // Find current officer in leaderboard
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject obj = arr.getJSONObject(i);
+                        if (badgeId.equalsIgnoreCase(obj.getString("badge_id"))) {
+                            userRank = i + 1;
+                            userScore = obj.getDouble("performance_score");
+                            String name = obj.getString("name");
+                            if (tvRowYou != null) {
+                                tvRowYou.setText((i + 1) + ". " + (isKannada ? TranslationUtils.translate(name, true) : name) + " (" + (isKannada ? "ನೀವು" : "You") + ") - " + String.format("%.0f%%", userScore * 10));
+                            }
+                            break;
+                        }
+                    }
+
+                    // If not found in top 10 list, append at the end
+                    if (userRank == -1) {
+                        userRank = arr.length() + 1;
+                        if (tvRowYou != null) {
+                            tvRowYou.setText(userRank + ". " + badgeId + " (" + (isKannada ? "ನೀವು" : "You") + ") - " + String.format("%.0f%%", userScore * 10));
+                        }
+                    }
+
+                    // Update Performance score label
+                    TextView tvPerformanceScoreLabel = view.findViewById(R.id.tvPerformanceScoreLabel);
+                    if (tvPerformanceScoreLabel != null) {
+                        String scoreText = isKannada ? "ಕಾರ್ಯಕ್ಷಮತೆಯ ಸ್ಕೋರ್ " + String.format("%.0f%%", userScore * 10) : "Performance Score " + String.format("%.0f%%", userScore * 10);
+                        tvPerformanceScoreLabel.setText(scoreText);
+                    }
+
+                    // Update Rank Label
+                    TextView tvPerformanceRankLabel = view.findViewById(R.id.tvPerformanceRankLabel);
+                    if (tvPerformanceRankLabel != null) {
+                        String ordinal;
+                        if (isKannada) {
+                            ordinal = userRank + " ನೇ (ಅತ್ಯುತ್ತಮ)";
+                        } else {
+                            if (userRank == 1) ordinal = "1st";
+                            else if (userRank == 2) ordinal = "2nd";
+                            else if (userRank == 3) ordinal = "3rd";
+                            else ordinal = userRank + "th";
+                            ordinal = "Rank " + ordinal + " (Outstanding)";
+                        }
+                        tvPerformanceRankLabel.setText(ordinal);
+                    }
+
+                    // Update leaderboard rank status
+                    TextView tvLeaderboardCurrentRank = view.findViewById(R.id.tvLeaderboardCurrentRank);
+                    if (tvLeaderboardCurrentRank != null) {
+                        tvLeaderboardCurrentRank.setText(isKannada ? "ಪ್ರಸ್ತುತ ಶ್ರೇಣಿ: #" + userRank : "Current Rank: #" + userRank);
+                    }
+
+                    // Dynamically scale radar chart values based on user's actual score ratio
+                    float scale = (float) (userScore / 9.4);
+                    if (scale > 1.0f) scale = 1.0f;
+                    float[] dynamicData = {0.85f * scale, 0.96f * scale, 0.92f * scale, 0.94f * scale, 0.88f * scale};
+                    if (radarChartView != null) {
+                        radarChartView.setPerformanceValues(dynamicData);
+                    }
+
+                } catch (Exception e) {
+                    Log.e("PerformanceFragment", "Error loading leaderboard: " + e.getMessage());
+                }
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Log.e("PerformanceFragment", "Failed to fetch leaderboard: " + error);
+            }
+        });
     }
 }

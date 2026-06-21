@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -85,12 +86,32 @@ public class AssignmentsFragment extends Fragment {
                     if (mainActivity == null) {
                         mainActivity = (MainActivity) getActivity();
                     }
-                    if (mainActivity != null) {
-                        mainActivity.setAssignmentAccepted(true);
-                        mainActivity.setNavigating(true);
-                        updateWorkflowState();
-                        Toast.makeText(mainActivity, "AI Mission Accepted. Initiating route.", Toast.LENGTH_SHORT).show();
+                    if (mainActivity == null || getContext() == null) return;
+                    
+                    SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+                    int assignmentId = prefs.getInt("current_assignment_id", -1);
+                    if (assignmentId == -1) {
+                        Toast.makeText(getContext(), "Error: No active assignment ID found", Toast.LENGTH_SHORT).show();
+                        return;
                     }
+
+                    btnAccept.setEnabled(false);
+                    NetworkClient.getInstance().acceptAssignment(assignmentId, new NetworkClient.ApiCallback() {
+                        @Override
+                        public void onSuccess(String response) {
+                            if (btnAccept != null) btnAccept.setEnabled(true);
+                            mainActivity.setAssignmentAccepted(true);
+                            mainActivity.setNavigating(true);
+                            updateWorkflowState();
+                            Toast.makeText(mainActivity, "AI Mission Accepted. Initiating route.", Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override
+                        public void onFailure(String error) {
+                            if (btnAccept != null) btnAccept.setEnabled(true);
+                            Toast.makeText(getContext(), "Failed to accept assignment: " + error, Toast.LENGTH_LONG).show();
+                        }
+                    });
                 }
             });
         }
@@ -122,21 +143,48 @@ public class AssignmentsFragment extends Fragment {
                     if (mainActivity == null) {
                         mainActivity = (MainActivity) getActivity();
                     }
-                    if (mainActivity != null) {
-                        // Resolve assignment in DB
+                    if (mainActivity == null || getContext() == null) return;
+
+                    SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+                    int assignmentId = prefs.getInt("current_assignment_id", -1);
+                    if (assignmentId == -1) {
+                        // fallback local resolve
                         InteractiveMapView.Hotspot active = mainActivity.getActiveAssignment();
                         if (active != null) {
                             mainActivity.getDbHelper().incrementViolationsResolved(active.name);
                         }
-                        
-                        // Clear state
                         mainActivity.setActiveAssignment(null);
                         mainActivity.setAssignmentAccepted(false);
                         mainActivity.setNavigating(false);
-                        
-                        // Navigate home
                         mainActivity.navigateToTab(R.id.navigation_home);
+                        return;
                     }
+
+                    btnBackHome.setEnabled(false);
+                    NetworkClient.getInstance().completeAssignment(assignmentId, new NetworkClient.ApiCallback() {
+                        @Override
+                        public void onSuccess(String response) {
+                            if (btnBackHome != null) btnBackHome.setEnabled(true);
+                            InteractiveMapView.Hotspot active = mainActivity.getActiveAssignment();
+                            if (active != null) {
+                                mainActivity.getDbHelper().incrementViolationsResolved(active.name);
+                            }
+                            
+                            // Clear state
+                            mainActivity.setActiveAssignment(null);
+                            mainActivity.setAssignmentAccepted(false);
+                            mainActivity.setNavigating(false);
+                            
+                            // Navigate home
+                            mainActivity.navigateToTab(R.id.navigation_home);
+                        }
+
+                        @Override
+                        public void onFailure(String error) {
+                            if (btnBackHome != null) btnBackHome.setEnabled(true);
+                            Toast.makeText(getContext(), "Failed to complete assignment: " + error, Toast.LENGTH_LONG).show();
+                        }
+                    });
                 }
             });
         }
@@ -301,19 +349,50 @@ public class AssignmentsFragment extends Fragment {
                     }
                 }
 
-                InteractiveMapView.Hotspot current = mainActivity.getActiveAssignment();
-                if (current != null) {
-                    mainActivity.getDbHelper().recordDecline(current.name, englishReason);
-                }
-                mainActivity.setActiveAssignment(null);
-                mainActivity.setAssignmentAccepted(false);
-                mainActivity.setNavigating(false);
-                updateWorkflowState();
+                SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+                final int assignmentId = prefs.getInt("current_assignment_id", -1);
+                final String finalEnglishReason = englishReason;
+                final String finalReason = reason;
 
-                String toastText = isKannada ? "ನಿಯೋಜನೆ ನಿರಾಕರಿಸಲಾಗಿದೆ: " + reason : "Assignment Declined: " + reason;
-                Toast.makeText(getContext(), toastText, Toast.LENGTH_LONG).show();
-                dialog.dismiss();
-                mainActivity.navigateToTab(R.id.navigation_home);
+                if (assignmentId != -1) {
+                    NetworkClient.getInstance().declineAssignment(assignmentId, finalEnglishReason, new NetworkClient.ApiCallback() {
+                        @Override
+                        public void onSuccess(String response) {
+                            InteractiveMapView.Hotspot current = mainActivity.getActiveAssignment();
+                            if (current != null) {
+                                mainActivity.getDbHelper().recordDecline(current.name, finalEnglishReason);
+                            }
+                            mainActivity.setActiveAssignment(null);
+                            mainActivity.setAssignmentAccepted(false);
+                            mainActivity.setNavigating(false);
+                            updateWorkflowState();
+
+                            String toastText = isKannada ? "ನಿಯೋಜನೆ ನಿರಾಕರಿಸಲಾಗಿದೆ: " + finalReason : "Assignment Declined: " + finalReason;
+                            Toast.makeText(getContext(), toastText, Toast.LENGTH_LONG).show();
+                            dialog.dismiss();
+                            mainActivity.navigateToTab(R.id.navigation_home);
+                        }
+
+                        @Override
+                        public void onFailure(String error) {
+                            Toast.makeText(getContext(), "Failed to decline assignment: " + error, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                } else {
+                    InteractiveMapView.Hotspot current = mainActivity.getActiveAssignment();
+                    if (current != null) {
+                        mainActivity.getDbHelper().recordDecline(current.name, englishReason);
+                    }
+                    mainActivity.setActiveAssignment(null);
+                    mainActivity.setAssignmentAccepted(false);
+                    mainActivity.setNavigating(false);
+                    updateWorkflowState();
+
+                    String toastText = isKannada ? "ನಿಯೋಜನೆ ನಿರಾಕರಿಸಲಾಗಿದೆ: " + reason : "Assignment Declined: " + reason;
+                    Toast.makeText(getContext(), toastText, Toast.LENGTH_LONG).show();
+                    dialog.dismiss();
+                    mainActivity.navigateToTab(R.id.navigation_home);
+                }
             }
         });
 

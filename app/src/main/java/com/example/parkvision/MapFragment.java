@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MapFragment extends Fragment {
 
@@ -54,6 +61,7 @@ public class MapFragment extends Fragment {
 
         // Load active hotspots from SQLite
         mapView.setHotspots(mainActivity.getDbHelper().getActiveHotspots());
+        loadHotspotsFromApi();
 
         // Check if officer is already navigating to an active task
         if (mainActivity.isNavigating() && mainActivity.getActiveAssignment() != null) {
@@ -210,5 +218,44 @@ public class MapFragment extends Fragment {
             String severityTrans = TranslationUtils.translate(clickedHotspot.severity, isKannada);
             tvMapImpactLabel.setText((isKannada ? "ಪರಿಣಾಮ: " : "Impact: ") + severityTrans);
         }
+    }
+
+    private void loadHotspotsFromApi() {
+        NetworkClient.getInstance().getHotspots(new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(String response) {
+                try {
+                    JSONArray arr = new JSONArray(response);
+                    List<InteractiveMapView.Hotspot> list = new ArrayList<>();
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject obj = arr.getJSONObject(i);
+                        String name = obj.getString("name");
+                        double x = obj.getDouble("x");
+                        double y = obj.getDouble("y");
+                        String severity = obj.getString("severity");
+                        int color = obj.getInt("color");
+                        String violation = obj.getString("violation_type");
+                        String vehicle = obj.getString("vehicle_type");
+                        double impact = obj.getDouble("impact_score");
+                        String status = obj.optString("status", "ACTIVE");
+                        
+                        if ("ACTIVE".equalsIgnoreCase(status) || "ASSIGNED".equalsIgnoreCase(status)) {
+                            list.add(new InteractiveMapView.Hotspot(name, (float)x, (float)y, severity, color, violation, vehicle, impact));
+                        }
+                    }
+                    if (mapView != null) {
+                        mapView.setHotspots(list);
+                        mapView.invalidate();
+                    }
+                } catch (Exception e) {
+                    Log.e("MapFragment", "Failed to parse hotspots JSON: " + e.getMessage());
+                }
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Log.e("MapFragment", "Failed to fetch hotspots: " + error);
+            }
+        });
     }
 }
