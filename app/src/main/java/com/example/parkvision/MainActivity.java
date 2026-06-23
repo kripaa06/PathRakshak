@@ -20,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     private boolean assignmentAccepted = false;
     private boolean navigating = false;
     private DatabaseHelper dbHelper;
+    private InteractiveMapView.Hotspot activeAssignment = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,8 +84,6 @@ public class MainActivity extends AppCompatActivity {
 
     public void setOnDuty(boolean onDuty) {
         this.onDuty = onDuty;
-        String status = onDuty ? "Active Duty" : "Off Duty";
-        Toast.makeText(this, "Status Changed: " + status, Toast.LENGTH_SHORT).show();
     }
 
     public DatabaseHelper getDbHelper() {
@@ -92,18 +91,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public InteractiveMapView.Hotspot getActiveAssignment() {
-        return dbHelper.getActiveAssignment();
+        return activeAssignment;
     }
 
     public void setActiveAssignment(InteractiveMapView.Hotspot assignment) {
-        if (assignment == null) {
-            InteractiveMapView.Hotspot current = dbHelper.getActiveAssignment();
-            if (current != null) {
-                dbHelper.updateHotspotStatus(current.name, "ACTIVE");
-            }
-        } else {
-            dbHelper.updateHotspotStatus(assignment.name, "ASSIGNED");
-        }
+        this.activeAssignment = assignment;
     }
 
     public boolean isAssignmentAccepted() {
@@ -128,5 +120,43 @@ public class MainActivity extends AppCompatActivity {
     public void navigateToTab(int menuId) {
         BottomNavigationView navView = findViewById(R.id.nav_view);
         navView.setSelectedItemId(menuId);
+    }
+
+    public void showServerLoading(String statusMsg, String subStatusMsg) {
+        final android.view.View loadingView = findViewById(R.id.layoutGlobalServerLoading);
+        if (loadingView != null) {
+            loadingView.setVisibility(android.view.View.VISIBLE);
+            
+            SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+            boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+            
+            android.widget.TextView tvGov = loadingView.findViewById(R.id.tvLoadingGovDept);
+            android.widget.TextView tvPortal = loadingView.findViewById(R.id.tvLoadingPortalName);
+            android.widget.TextView tvStatus = loadingView.findViewById(R.id.tvLoadingStatus);
+            android.widget.TextView tvSubStatus = loadingView.findViewById(R.id.tvLoadingSubStatus);
+            
+            if (isKannada) {
+                if (tvGov != null) tvGov.setText("ಸಾರಿಗೆ ರವಾನೆ ಇಲಾಖೆ");
+                if (tvPortal != null) tvPortal.setText("ಸುರಕ್ಷಿತ ರವಾನೆ ಪೋರ್ಟಲ್");
+                if (tvStatus != null) tvStatus.setText(TranslationUtils.translate(statusMsg, true));
+                if (tvSubStatus != null) tvSubStatus.setText(TranslationUtils.translate(subStatusMsg, true));
+            } else {
+                if (tvGov != null) tvGov.setText("DEPARTMENT OF TRAFFIC DISPATCH");
+                if (tvPortal != null) tvPortal.setText("SECURE DISPATCH PORTAL");
+                if (tvStatus != null) tvStatus.setText(statusMsg);
+                if (tvSubStatus != null) tvSubStatus.setText(subStatusMsg);
+            }
+        }
+    }
+
+    public void showServerLoading(String statusMsg) {
+        showServerLoading(statusMsg, "Waking up secure remote database (Render Cloud Service).\nCold starts may require up to 50 seconds. Please stand by.");
+    }
+
+    public void hideServerLoading() {
+        android.view.View loadingView = findViewById(R.id.layoutGlobalServerLoading);
+        if (loadingView != null) {
+            loadingView.setVisibility(android.view.View.GONE);
+        }
     }
 }

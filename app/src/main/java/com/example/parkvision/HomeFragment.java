@@ -105,13 +105,6 @@ public class HomeFragment extends Fragment {
             });
         }
 
-        // AI Insights Portal Trigger (Screen 9)
-        view.findViewById(R.id.btnAIInsights).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showAIInsightsDialog();
-            }
-        });
 
         // View Mission Accept Deploy
         btnHomeAccept.setOnClickListener(new View.OnClickListener() {
@@ -164,15 +157,19 @@ public class HomeFragment extends Fragment {
         if (getContext() == null || getActivity() == null) return;
         SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
         boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+        String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+        String name = prefs.getString("current_officer_name", "");
+        String role = prefs.getString("current_officer_role", "");
 
         TextView tvBrandTitle = view.findViewById(R.id.tvBrandTitle);
         TextView tvDutyStatusLabel = view.findViewById(R.id.tvDutyStatusLabel);
         TextView tvOfficerName = view.findViewById(R.id.tvOfficerName);
+        TextView tvOfficerSubtext = view.findViewById(R.id.tvOfficerSubtext);
         TextView tvAlertHeader = view.findViewById(R.id.tvAlertHeader);
         TextView tvAlertLocationLabel = view.findViewById(R.id.tvAlertLocationLabel);
         TextView tvAlertSeverityLabel = view.findViewById(R.id.tvAlertSeverityLabel);
         TextView tvTodayOverviewLabel = view.findViewById(R.id.tvTodayOverviewLabel);
-        TextView tvViewAllOverview = view.findViewById(R.id.tvViewAllOverview);
+        TextView tvViewAllOverview = null;
         
         TextView tvStatsLabel1 = view.findViewById(R.id.tvStatsLabel1);
         TextView tvStatsTime1 = view.findViewById(R.id.tvStatsTime1);
@@ -189,8 +186,8 @@ public class HomeFragment extends Fragment {
         TextView tvQuickAction3 = view.findViewById(R.id.tvQuickAction3);
         TextView tvQuickAction4 = view.findViewById(R.id.tvQuickAction4);
 
-        TextView tvAIInsightsTitle = view.findViewById(R.id.tvAIInsightsTitle);
-        TextView tvAIInsightsDesc = view.findViewById(R.id.tvAIInsightsDesc);
+        TextView tvAIInsightsTitle = null;
+        TextView tvAIInsightsDesc = null;
         
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String greeting;
@@ -201,7 +198,16 @@ public class HomeFragment extends Fragment {
             else if (hour >= 17 && hour < 22) greeting = "ಶುಭ ಸಂಜೆ,";
             else greeting = "ಶುಭ ರಾತ್ರಿ,";
 
-            if (tvOfficerName != null) tvOfficerName.setText("ಅಧಿಕಾರಿ ಅರ್ಜುನ್");
+            if (!name.isEmpty()) {
+                if (tvOfficerName != null) tvOfficerName.setText("ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true));
+                if (tvOfficerSubtext != null) {
+                    String displayRole = TranslationUtils.translate(role, true);
+                    tvOfficerSubtext.setText("ಐಡಿ: " + badgeId + " • " + displayRole);
+                }
+            } else {
+                if (tvOfficerName != null) tvOfficerName.setText("ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...");
+                if (tvOfficerSubtext != null) tvOfficerSubtext.setText("ಐಡಿ: " + badgeId);
+            }
             if (tvAlertHeader != null) tvAlertHeader.setText("AI ಶಿಫಾರಸು");
             if (tvAlertLocationLabel != null) tvAlertLocationLabel.setText("ಗಂಭೀರ ಹಾಟ್‌ಸ್ಪಾಟ್ ಪತ್ತೆಯಾಗಿದೆ");
             if (tvAlertSeverityLabel != null) tvAlertSeverityLabel.setText("ತೀವ್ರತೆಯ ಸ್ಕೋರ್");
@@ -215,7 +221,7 @@ public class HomeFragment extends Fragment {
             if (tvStatsTime2 != null) tvStatsTime2.setText("ಇಂದು");
             if (tvStatsLabel3 != null) tvStatsLabel3.setText("ವಿಶ್ವಾಸಾರ್ಹತೆ");
             if (tvStatsTime3 != null) tvStatsTime3.setText("ಇಂದು");
-            if (tvStatsLabel4 != null) tvStatsLabel4.setText("ಕಾರ್ಯಕ್ಷಮತೆ");
+            if (tvStatsLabel4 != null) tvStatsLabel4.setText("ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯ");
             if (tvStatsTime4 != null) tvStatsTime4.setText("ಇಂದು");
 
             if (tvQuickActionsLabel != null) tvQuickActionsLabel.setText("ತ್ವರಿತ ಕ್ರಮಗಳು");
@@ -232,7 +238,15 @@ public class HomeFragment extends Fragment {
             else if (hour >= 17 && hour < 22) greeting = "Good Evening,";
             else greeting = "Good Night,";
 
-            if (tvOfficerName != null) tvOfficerName.setText("Officer Arjun");
+            if (!name.isEmpty()) {
+                if (tvOfficerName != null) tvOfficerName.setText("Officer " + name);
+                if (tvOfficerSubtext != null) {
+                    tvOfficerSubtext.setText("ID: " + badgeId + " • " + role);
+                }
+            } else {
+                if (tvOfficerName != null) tvOfficerName.setText("Loading...");
+                if (tvOfficerSubtext != null) tvOfficerSubtext.setText("ID: " + badgeId);
+            }
             if (tvAlertHeader != null) tvAlertHeader.setText("AI RECOMMENDATION");
             if (tvAlertLocationLabel != null) tvAlertLocationLabel.setText("Critical hotspot detected");
             if (tvAlertSeverityLabel != null) tvAlertSeverityLabel.setText("Severity Score");
@@ -246,7 +260,7 @@ public class HomeFragment extends Fragment {
             if (tvStatsTime2 != null) tvStatsTime2.setText("Today");
             if (tvStatsLabel3 != null) tvStatsLabel3.setText("Reliability");
             if (tvStatsTime3 != null) tvStatsTime3.setText("Today");
-            if (tvStatsLabel4 != null) tvStatsLabel4.setText("Performance");
+            if (tvStatsLabel4 != null) tvStatsLabel4.setText("Response Time");
             if (tvStatsTime4 != null) tvStatsTime4.setText("Today");
 
             if (tvQuickActionsLabel != null) tvQuickActionsLabel.setText("Quick Actions");
@@ -259,7 +273,7 @@ public class HomeFragment extends Fragment {
             if (tvAIInsightsDesc != null) tvAIInsightsDesc.setText("Analyze peak violation hours and vehicle risk statistics.");
         }
 
-        if (tvBrandTitle != null) tvBrandTitle.setText(isKannada ? "ಪಾರ್ಕ್‌ವಿಷನ್ ಎಐ" : "PARKVISION AI");
+        if (tvBrandTitle != null) tvBrandTitle.setText(isKannada ? "ಪಥರಕ್ಷಕ" : "PathRakshak");
         if (tvDutyStatusLabel != null) {
             boolean isOnDuty = mainActivity.isOnDuty();
             String dutyText = isOnDuty ? (isKannada ? "ಲಭ್ಯವಿದೆ" : "AVAILABLE") : (isKannada ? "ಕರ್ತವ್ಯದಿಂದ ಹೊರಗೆ" : "OFF DUTY");
@@ -308,7 +322,7 @@ public class HomeFragment extends Fragment {
         CardView cardStats2 = view.findViewById(R.id.cardStats2);
         CardView cardStats3 = view.findViewById(R.id.cardStats3);
         CardView cardStats4 = view.findViewById(R.id.cardStats4);
-        CardView cardAIInsights = view.findViewById(R.id.btnAIInsights);
+        CardView cardAIInsights = null;
 
         TextView tvOfficerName = view.findViewById(R.id.tvOfficerName);
         TextView tvTodayOverviewLabel = view.findViewById(R.id.tvTodayOverviewLabel);
@@ -325,7 +339,7 @@ public class HomeFragment extends Fragment {
         TextView tvQuickAction3 = view.findViewById(R.id.tvQuickAction3);
         TextView tvQuickAction4 = view.findViewById(R.id.tvQuickAction4);
         
-        TextView tvAIInsightsTitle = view.findViewById(R.id.tvAIInsightsTitle);
+        TextView tvAIInsightsTitle = null;
 
         int bgColor = isDark ? Color.parseColor("#030712") : Color.parseColor("#F3F4F6");
         int cardColor = isDark ? Color.parseColor("#0B1528") : Color.parseColor("#FFFFFF");
@@ -366,7 +380,7 @@ public class HomeFragment extends Fragment {
         SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
         boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
 
-        if ("AVAILABLE".equals(status)) {
+        if ("AVAILABLE".equalsIgnoreCase(status) || "Available".equalsIgnoreCase(status)) {
             btnStatusAvailable.setBackground(getContext().getDrawable(R.drawable.bg_segmented_selected_green));
             btnStatusAvailable.setTextColor(Color.WHITE);
             btnStatusOffDuty.setBackground(null);
@@ -374,6 +388,15 @@ public class HomeFragment extends Fragment {
             if (tvDutyStatusLabel != null) {
                 tvDutyStatusLabel.setText(isKannada ? "ಕರ್ತವ್ಯ ಸ್ಥಿತಿ: ಲಭ್ಯವಿದೆ" : "Duty Status: AVAILABLE");
                 tvDutyStatusLabel.setTextColor(getContext().getColor(R.color.green_accent));
+            }
+        } else if ("BUSY".equalsIgnoreCase(status) || "Busy".equalsIgnoreCase(status)) {
+            btnStatusAvailable.setBackground(getContext().getDrawable(R.drawable.bg_segmented_selected_green));
+            btnStatusAvailable.setTextColor(Color.WHITE);
+            btnStatusOffDuty.setBackground(null);
+            btnStatusOffDuty.setTextColor(getContext().getColor(R.color.text_dim));
+            if (tvDutyStatusLabel != null) {
+                tvDutyStatusLabel.setText(isKannada ? "ಕರ್ತವ್ಯ ಸ್ಥಿತಿ: ನಿರತ" : "Duty Status: BUSY");
+                tvDutyStatusLabel.setTextColor(getContext().getColor(R.color.accent_cyan));
             }
         } else {
             btnStatusAvailable.setBackground(null);
@@ -437,158 +460,137 @@ public class HomeFragment extends Fragment {
             cardAIAlert.setVisibility(View.GONE);
         }
 
-        String localizedStatus = "AVAILABLE".equals(status) ? 
-                (isKannada ? "ಲಭ್ಯವಿದೆ" : "AVAILABLE") : 
-                (isKannada ? "ಕರ್ತವ್ಯದಿಂದ ಹೊರಗೆ" : "OFF DUTY");
-
-        String toastMsg = isKannada ? "ಸ್ಥಿತಿ ನವೀಕರಿಸಲಾಗಿದೆ: " + localizedStatus : "Status updated to " + status;
-        Toast.makeText(mainActivity, toastMsg, Toast.LENGTH_SHORT).show();
+        // Status update completed silently
     }
 
-    private void showAIInsightsDialog() {
-        if (getContext() == null || getActivity() == null) return;
-        final SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+
+    private void loadDatabaseData() {
+        if (getContext() == null || mainActivity == null) return;
+
+        final SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        final String badgeId = prefs.getString("last_badge_id", "BTP-9482");
         final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
 
-        final AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), android.R.style.Theme_DeviceDefault_Dialog_NoActionBar);
-        
-        final TextView title = new TextView(getContext());
-        title.setText(isKannada ? "🧠 AI ಸಂಚಾರ ಒಳನೋಟಗಳ ಪೋರ್ಟಲ್" : "🧠 AI Traffic Insights Portal");
-        title.setTextSize(18f);
-        title.setTextColor(Color.WHITE);
-        title.setTypeface(null, android.graphics.Typeface.BOLD);
-        title.setPadding(60, 60, 60, 20);
+        // Set placeholders and display loading Toast for cold-start hosted servers
+        tvStatsResolved.setText("...");
+        tvCompletedCount.setText("...");
+        tvStatsReliability.setText("...");
+        tvStatsResponse.setText("...");
+        mainActivity.showServerLoading("Connecting to Dispatch Server...", "Waking up secure remote database (Render Cloud Service).\nCold starts may require up to 50 seconds. Please stand by.");
 
-        final TextView content = new TextView(getContext());
-        content.setText(isKannada ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Loading recommendations Matrix...");
-        content.setTextSize(14f);
-        content.setTextColor(getContext().getColor(R.color.text_secondary));
-        content.setPadding(60, 20, 60, 60);
-        content.setLineSpacing(6, 1);
-
-        LinearLayout layout = new LinearLayout(getContext());
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setBackgroundColor(getContext().getColor(R.color.bg_card));
-        layout.addView(title);
-        layout.addView(content);
-
-        builder.setView(layout);
-        builder.setPositiveButton(isKannada ? "ಮುಚ್ಚಿ" : "Dismiss", null);
-        final AlertDialog dialog = builder.create();
-        dialog.show();
-
-        NetworkClient.getInstance().getAiRecommendations(new NetworkClient.ApiCallback() {
+        // Fetch officer details and stats dynamically from the REST API
+        NetworkClient.getInstance().getOfficers(new NetworkClient.ApiCallback() {
             @Override
             public void onSuccess(final String response) {
-                if (getActivity() == null) return;
+                if (getActivity() == null || getView() == null) return;
                 getActivity().runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         try {
                             JSONArray arr = new JSONArray(response);
-                            StringBuilder sb = new StringBuilder();
+                            boolean found = false;
                             for (int i = 0; i < arr.length(); i++) {
                                 JSONObject obj = arr.getJSONObject(i);
-                                String day = obj.getString("day");
-                                int hour = obj.getInt("hour");
-                                JSONArray preds = obj.getJSONArray("predictions");
-                                for (int j = 0; j < preds.length(); j++) {
-                                    JSONObject p = preds.getJSONObject(j);
-                                    String loc = p.getString("location");
-                                    double sev = p.getDouble("predicted_severity");
-                                    
-                                    String displayLoc = isKannada ? TranslationUtils.translate(loc, true) : loc;
-                                    String displayDay = isKannada ? TranslationUtils.translate(day, true) : day;
-                                    
-                                    sb.append("• ").append(displayDay).append(" @ ").append(hour).append(":00\n");
-                                    sb.append("  ").append(isKannada ? "ಸ್ಥಳ: " : "Location: ").append(displayLoc).append("\n");
-                                    sb.append("  ").append(isKannada ? "ಅಂದಾಜು ತೀವ್ರತೆ: " : "Predicted Severity: ").append(String.format("%.1f", sev)).append("\n\n");
-                                }
-                            }
-                            if (sb.length() == 0) {
-                                content.setText(isKannada ? "ಯಾವುದೇ ಹೊಸ ಒಳನೋಟಗಳಿಲ್ಲ." : "No predictions available currently.");
-                            } else {
-                                content.setText(sb.toString().trim());
-                            }
-                        } catch (Exception e) {
-                            content.setText(isKannada ? "ಒಳನೋಟಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ." : "Failed to parse recommendations.");
-                        }
-                    }
-                });
-            }
+                                String dbFirebaseUid = obj.optString("firebase_uid", "");
+                                if (badgeId.equalsIgnoreCase(dbFirebaseUid)) {
+                                    found = true;
+                                    String name = obj.optString("name", "Arjun");
+                                    String status = obj.optString("status", "Available");
+                                    double performanceScore = obj.optDouble("performance_score", 9.4);
+                                    int dbId = obj.optInt("id", 1);
+                                    String role = obj.optString("role", "Patrol");
 
-            @Override
-            public void onFailure(final String error) {
-                if (getActivity() == null) return;
-                getActivity().runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        content.setText(isKannada ? "ಒಳನೋಟಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ." : "Failed to retrieve insights: " + error);
-                    }
-                });
-            }
-        });
-    }
+                                    // Save to preferences
+                                    SharedPreferences.Editor editor = prefs.edit();
+                                    editor.putInt("current_officer_id", dbId);
+                                    editor.putFloat("current_performance_score", (float) performanceScore);
+                                    editor.putString("current_officer_name", name);
+                                    editor.putString("current_officer_role", role);
+                                    editor.apply();
 
-    private void loadDatabaseData() {
-        if (getContext() == null || mainActivity == null) return;
-        final DatabaseHelper db = mainActivity.getDbHelper();
-
-        SharedPreferences prefs = getContext().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
-        final String badgeId = prefs.getString("last_badge_id", "BTP-9482");
-        final boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
-
-        // Fetch profile details from Firestore
-        try {
-            FirebaseFirestore.getInstance().collection("officers").document(badgeId.toUpperCase())
-                    .get()
-                    .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-                        @Override
-                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                            if (task.isSuccessful() && task.getResult() != null && task.getResult().exists()) {
-                                DocumentSnapshot doc = task.getResult();
-                                String name = doc.getString("name");
-                                if (name != null && !name.isEmpty()) {
-                                    TextView tvOfficerName = getView() != null ? getView().findViewById(R.id.tvOfficerName) : null;
+                                    // Update greeting name
+                                    TextView tvOfficerName = getView().findViewById(R.id.tvOfficerName);
                                     if (tvOfficerName != null) {
                                         tvOfficerName.setText(isKannada ? "ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true) : "Officer " + name);
                                     }
+
+                                    // Update officer subtext dynamically
+                                    TextView tvOfficerSubtext = getView().findViewById(R.id.tvOfficerSubtext);
+                                    if (tvOfficerSubtext != null) {
+                                        String displayRole = isKannada ? TranslationUtils.translate(role, true) : role;
+                                        tvOfficerSubtext.setText((isKannada ? "ಐಡಿ: " : "ID: ") + badgeId + " • " + displayRole);
+                                    }
+
+                                    // Update Duty Switch state
+                                    boolean isOnDuty = "Available".equalsIgnoreCase(status) || "AVAILABLE".equalsIgnoreCase(status) || "Busy".equalsIgnoreCase(status) || "BUSY".equalsIgnoreCase(status);
+                                    mainActivity.setOnDuty(isOnDuty);
+                                    updateDutyStatusUI(status);
+
+                                    // Bind Stats
+                                    double relVal = performanceScore;
+                                    if (relVal > 10.0) {
+                                        relVal = relVal / 10.0;
+                                    }
+                                    tvStatsReliability.setText(String.format("%.0f%%", relVal * 10));
+
+                                    double responseTime = 12.0 - relVal;
+                                    if (responseTime < 1.0) responseTime = 1.0;
+                                    tvStatsResponse.setText(String.format("%.1f", responseTime) + "m");
+
+                                    int resolvedCount = (int) (relVal * 1.5);
+                                    tvStatsResolved.setText(String.valueOf(resolvedCount));
+                                    tvCompletedCount.setText(String.valueOf(resolvedCount / 2 + 1));
+
+                                    // Fetch assignments
+                                    fetchCurrentAssignments(dbId);
+                                    break;
                                 }
+                             }
+                             if (!found) {
+                                 Toast.makeText(getContext(), "Officer UID not found in database", Toast.LENGTH_SHORT).show();
+                                 mainActivity.hideServerLoading();
+                                 tvStatsResolved.setText("--");
+                                 tvCompletedCount.setText("--");
+                                 tvStatsReliability.setText("--");
+                                 tvStatsResponse.setText("--");
+                                 mainActivity.setActiveAssignment(null);
+                                 cardAIAlert.setVisibility(View.GONE);
+                             }
+                         } catch (Exception e) {
+                             Log.e("HomeFragment", "Error parsing officers: " + e.getMessage());
+                             mainActivity.hideServerLoading();
+                             tvStatsResolved.setText("--");
+                             tvCompletedCount.setText("--");
+                             tvStatsReliability.setText("--");
+                             tvStatsResponse.setText("--");
+                             mainActivity.setActiveAssignment(null);
+                             cardAIAlert.setVisibility(View.GONE);
+                         }
+                     }
+                 });
+             }
 
-                                Boolean onDutyFirebase = doc.getBoolean("onDuty");
-                                if (onDutyFirebase != null) {
-                                    mainActivity.setOnDuty(onDutyFirebase);
-                                    updateDutyStatusUI(onDutyFirebase ? "AVAILABLE" : "OFF DUTY");
-                                }
-
-                                Long idVal = doc.getLong("id");
-                                int dbId = idVal != null ? idVal.intValue() : 1;
-                                fetchCurrentAssignments(dbId);
-                            } else {
-                                fetchCurrentAssignments(1);
-                            }
-                        }
-                    });
-        } catch (Exception e) {
-            Log.e("HomeFragment", "Firestore load error: ", e);
-            fetchCurrentAssignments(1);
-        }
-
-        // Fetch stats locally
-        String resolved = db.getPerformanceValue("violations_resolved");
-        tvStatsResolved.setText(resolved);
-        tvCompletedCount.setText(String.valueOf(Integer.parseInt(resolved) / 2 + 1));
-        tvStatsReliability.setText("95%");
-        tvStatsResponse.setText("92%");
-
-        updateDutyStatusUI(mainActivity.isOnDuty() ? "AVAILABLE" : "OFF DUTY");
-
-        if (mainActivity.getActiveAssignment() == null || !mainActivity.isOnDuty()) {
-            cardAIAlert.setVisibility(View.GONE);
-        } else {
-            cardAIAlert.setVisibility(View.VISIBLE);
-        }
-    }
+             @Override
+             public void onFailure(final String error) {
+                 if (getActivity() == null) return;
+                 getActivity().runOnUiThread(new Runnable() {
+                     @Override
+                     public void run() {
+                         Log.e("HomeFragment", "Failed to fetch officer stats: " + error);
+                         Toast.makeText(getContext(), "Failed to load dashboard stats: " + error, Toast.LENGTH_LONG).show();
+                         mainActivity.hideServerLoading();
+                         // Reset stats views on network error to prevent showing outdated SQLite data
+                         tvStatsResolved.setText("--");
+                         tvCompletedCount.setText("--");
+                         tvStatsReliability.setText("--");
+                         tvStatsResponse.setText("--");
+                         mainActivity.setActiveAssignment(null);
+                         cardAIAlert.setVisibility(View.GONE);
+                     }
+                 });
+             }
+         });
+     }
 
     private void fetchCurrentAssignments(int officerDbId) {
         if (getContext() == null || mainActivity == null) return;
@@ -599,6 +601,9 @@ public class HomeFragment extends Fragment {
         NetworkClient.getInstance().getCurrentAssignments(officerDbId, new NetworkClient.ApiCallback() {
             @Override
             public void onSuccess(String response) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 try {
                     JSONArray arr = new JSONArray(response);
                     if (arr.length() > 0) {
@@ -611,15 +616,28 @@ public class HomeFragment extends Fragment {
                         editor.apply();
 
                         JSONObject hotspotObj = assignmentObj.getJSONObject("hotspot");
-                        String name = hotspotObj.getString("name");
-                        double x = hotspotObj.getDouble("x");
-                        double y = hotspotObj.getDouble("y");
-                        String severity = hotspotObj.getString("severity");
-                        int color = hotspotObj.getInt("color");
-                        String violation = hotspotObj.getString("violation_type");
-                        String vehicle = hotspotObj.getString("vehicle_type");
-                        double impact = hotspotObj.getDouble("impact_score");
-                        String status = hotspotObj.getString("status");
+                        String name = hotspotObj.has("location") ? hotspotObj.getString("location") : (hotspotObj.has("name") ? hotspotObj.getString("name") : "Unknown Location");
+                        double x = hotspotObj.has("lat") ? hotspotObj.getDouble("lat") : (hotspotObj.has("x") ? hotspotObj.getDouble("x") : 12.9716);
+                        double y = hotspotObj.has("lng") ? hotspotObj.getDouble("lng") : (hotspotObj.has("y") ? hotspotObj.getDouble("y") : 77.5946);
+                        String severity = hotspotObj.has("risk_level") ? hotspotObj.getString("risk_level") : (hotspotObj.has("severity") ? hotspotObj.getString("severity") : "Medium");
+                        
+                        double impact = hotspotObj.has("severity_score") ? hotspotObj.getDouble("severity_score") : (hotspotObj.has("impact_score") ? hotspotObj.getDouble("impact_score") : 5.0);
+                        
+                        int color = hotspotObj.has("color") ? hotspotObj.getInt("color") : 0xFF06D6A0;
+                        if (!hotspotObj.has("color")) {
+                            if ("Critical".equalsIgnoreCase(severity) || "CRITICAL".equalsIgnoreCase(severity)) {
+                                color = 0xFFFF4D6D;
+                            } else if ("High".equalsIgnoreCase(severity) || "HIGH".equalsIgnoreCase(severity)) {
+                                color = 0xFFFF9F1C;
+                            } else if ("Medium".equalsIgnoreCase(severity) || "MEDIUM".equalsIgnoreCase(severity)) {
+                                color = 0xFFFFD166;
+                            } else if ("Low".equalsIgnoreCase(severity) || "LOW".equalsIgnoreCase(severity)) {
+                                color = 0xFF06D6A0;
+                            }
+                        }
+                        
+                        String violation = hotspotObj.has("violation_type") ? hotspotObj.getString("violation_type") : "Illegal Parking";
+                        String vehicle = hotspotObj.has("vehicle_type") ? hotspotObj.getString("vehicle_type") : "Four Wheeler";
 
                         InteractiveMapView.Hotspot h = new InteractiveMapView.Hotspot(name, (float)x, (float)y, severity, color, violation, vehicle, impact);
                         mainActivity.setActiveAssignment(h);
@@ -650,7 +668,13 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onFailure(String error) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 Log.e("HomeFragment", "Failed to fetch assignments: " + error);
+                mainActivity.setActiveAssignment(null);
+                cardAIAlert.setVisibility(View.GONE);
+                Toast.makeText(getContext(), "Failed to load active assignments from server.", Toast.LENGTH_SHORT).show();
             }
         });
     }

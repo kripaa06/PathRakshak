@@ -153,6 +153,7 @@
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/ivBadgeRapid"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/badge_rapid_responder" />
@@ -178,6 +179,7 @@
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/ivBadgeReliable"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/badge_reliable_officer" />
@@ -203,6 +205,7 @@
                         android:gravity="center">
 
                         <ImageView
+                            android:id="@+id/ivBadgeDuty"
                             android:layout_width="50dp"
                             android:layout_height="50dp"
                             android:src="@drawable/badge_duty_champion"
@@ -245,6 +248,7 @@
                 </RelativeLayout>
 
                 <ProgressBar
+                    android:id="@+id/pbBadgeProgress"
                     style="?android:attr/progressBarStyleHorizontal"
                     android:layout_width="match_parent"
                     android:layout_height="4dp"
@@ -344,7 +348,7 @@
                         android:id="@+id/tvLeaderboardRowYou"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="5. Officer Arjun (You) - 92%"
+                        android:text="Loading..."
                         android:textColor="@color/accent_blue"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -444,6 +448,7 @@
                         app:cardBackgroundColor="@color/bg_card">
 
                         <TextView
+                            android:id="@+id/tvPromotionScore"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
@@ -480,6 +485,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvFactor1Score"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -504,6 +510,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvFactor2Score"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -528,6 +535,7 @@
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/tvFactor3Score"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -558,7 +566,7 @@
                     android:id="@+id/tvRemarkDesc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="&quot;Officer Arjun demonstrates outstanding performance, high reliability, and excellent public service.&quot;"
+                    android:text="&quot;Loading remark...&quot;"
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="italic"

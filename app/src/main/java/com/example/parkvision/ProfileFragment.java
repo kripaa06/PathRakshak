@@ -131,6 +131,13 @@ public class ProfileFragment extends Fragment {
         if (getActivity() == null) return;
         SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
         boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
+        String badgeId = prefs.getString("last_badge_id", "BTP-9482");
+        String name = prefs.getString("current_officer_name", "");
+        String rank = prefs.getString("current_officer_rank", "");
+        String role = prefs.getString("current_officer_role", "");
+        String uid = prefs.getString("current_officer_uid", "");
+        String email = prefs.getString("current_officer_email", "");
+        float performance = prefs.getFloat("current_officer_performance", 0.0f);
 
         TextView tvProfileTitle = view.findViewById(R.id.tvProfileTitle);
         TextView tvProfileOfficerName = view.findViewById(R.id.tvProfileOfficerName);
@@ -147,9 +154,27 @@ public class ProfileFragment extends Fragment {
 
         if (isKannada) {
             if (tvProfileTitle != null) tvProfileTitle.setText("ಪ್ರೊಫೈಲ್");
-            if (tvProfileOfficerName != null) tvProfileOfficerName.setText("ಅಧಿಕಾರಿ ಅರ್ಜುನ್");
-            if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ಐಡಿ: OFF101");
-            if (tvProfileOfficerSub != null) tvProfileOfficerSub.setText("ಸಹಾಯಕ ಸಬ್ ಇನ್ಸ್ಪೆಕ್ಟರ್\nಕೋರಮಂಗಲ ಟ್ರಾಫಿಕ್ ಪೊಲೀಸ್ ಠಾಣೆ");
+            if (!name.isEmpty()) {
+                if (tvProfileOfficerName != null) tvProfileOfficerName.setText("ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true));
+                if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ಐಡಿ: " + uid);
+                if (tvProfileOfficerSub != null) {
+                    String displayRank = TranslationUtils.translate(rank, true);
+                    String displayRole = TranslationUtils.translate(role, true);
+                    String station = OfficerLookup.getPoliceStation(uid);
+                    String displayStation = TranslationUtils.translate(station, true);
+                    String phone = OfficerLookup.getPhone(uid);
+                    String detailText = displayRank + " - " + displayRole + "\n" +
+                                       "ಪೊಲೀಸ್ ಠಾಣೆ: " + displayStation + "\n" +
+                                       "ದೂರವಾಣಿ: " + phone + "\n" +
+                                       "ಇಮೇಲ್: " + email + "\n" +
+                                       "ಕಾರ್ಯಕ್ಷಮತೆಯ ಸ್ಕೋರ್: " + String.format("%.0f%%", performance);
+                    tvProfileOfficerSub.setText(detailText);
+                }
+            } else {
+                if (tvProfileOfficerName != null) tvProfileOfficerName.setText("ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...");
+                if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ಐಡಿ: " + badgeId);
+                if (tvProfileOfficerSub != null) tvProfileOfficerSub.setText("");
+            }
             if (tvCurrentStatusLabel != null) tvCurrentStatusLabel.setText("ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ");
             if (tvCurrentStatusBadge != null) tvCurrentStatusBadge.setText("ಲಭ್ಯವಿದೆ");
             if (tvPreferencesTitle != null) tvPreferencesTitle.setText("ಆದ್ಯತೆಗಳ ಸೆಟ್ಟಿಂಗ್‌ಗಳು");
@@ -160,9 +185,24 @@ public class ProfileFragment extends Fragment {
             if (btnLogout != null) btnLogout.setText("ಲಾಗ್ ಔಟ್ ಮತ್ತು ಶಿಫ್ಟ್ ಅಂತ್ಯ");
         } else {
             if (tvProfileTitle != null) tvProfileTitle.setText("Profile");
-            if (tvProfileOfficerName != null) tvProfileOfficerName.setText("Officer Arjun");
-            if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ID: OFF101");
-            if (tvProfileOfficerSub != null) tvProfileOfficerSub.setText("Assistant Sub Inspector\nKoramangala Traffic Police Station");
+            if (!name.isEmpty()) {
+                if (tvProfileOfficerName != null) tvProfileOfficerName.setText("Officer " + name);
+                if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ID: " + uid);
+                if (tvProfileOfficerSub != null) {
+                    String station = OfficerLookup.getPoliceStation(uid);
+                    String phone = OfficerLookup.getPhone(uid);
+                    String detailText = rank + " - " + role + "\n" +
+                                       "Police Station: " + station + "\n" +
+                                       "Phone: " + phone + "\n" +
+                                       "Email: " + email + "\n" +
+                                       "Performance Score: " + String.format("%.0f%%", performance);
+                    tvProfileOfficerSub.setText(detailText);
+                }
+            } else {
+                if (tvProfileOfficerName != null) tvProfileOfficerName.setText("Loading...");
+                if (tvProfileOfficerId != null) tvProfileOfficerId.setText("ID: " + badgeId);
+                if (tvProfileOfficerSub != null) tvProfileOfficerSub.setText("");
+            }
             if (tvCurrentStatusLabel != null) tvCurrentStatusLabel.setText("Current Status");
             if (tvCurrentStatusBadge != null) tvCurrentStatusBadge.setText("AVAILABLE");
             if (tvPreferencesTitle != null) tvPreferencesTitle.setText("Preferences Settings");
@@ -214,40 +254,66 @@ public class ProfileFragment extends Fragment {
 
     private void loadOfficerProfile(final View view, final String badgeId) {
         if (getActivity() == null) return;
+        final MainActivity mainActivity = (MainActivity) getActivity();
+        if (mainActivity != null) {
+            mainActivity.showServerLoading("Retrieving Officer Profile...");
+        }
         
         NetworkClient.getInstance().getOfficers(new NetworkClient.ApiCallback() {
             @Override
             public void onSuccess(String response) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 try {
                     JSONArray arr = new JSONArray(response);
                     for (int i = 0; i < arr.length(); i++) {
                         JSONObject obj = arr.getJSONObject(i);
-                        String dbBadgeId = obj.getString("badge_id");
-                        if (badgeId.equalsIgnoreCase(dbBadgeId)) {
-                            String name = obj.getString("name");
-                            String rank = obj.getString("rank");
-                            String station = obj.getString("station");
-                            String status = obj.getString("status");
+                        String dbFirebaseUid = obj.optString("firebase_uid", "");
+                        if (badgeId.equalsIgnoreCase(dbFirebaseUid)) {
+                            String name = obj.optString("name", "Arjun");
+                            String rank = obj.optString("rank", "Officer");
+                            String role = obj.optString("role", "Patrol");
+                            String status = obj.optString("status", "Available");
+                            String email = obj.optString("email", "");
+                            double perf = obj.optDouble("performance_score", 0.0);
+                            double perfPct = perf <= 10.0 ? perf * 10.0 : perf;
                             
+                            // Save to preferences
+                            android.content.SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+                            SharedPreferences.Editor editor = prefs.edit();
+                            editor.putString("current_officer_name", name);
+                            editor.putString("current_officer_rank", rank);
+                            editor.putString("current_officer_role", role);
+                            editor.putString("current_officer_uid", dbFirebaseUid);
+                            editor.putString("current_officer_email", email);
+                            editor.putFloat("current_officer_performance", (float) perfPct);
+                            editor.apply();
+
                             // Bind to UI
                             TextView tvProfileOfficerName = view.findViewById(R.id.tvProfileOfficerName);
                             TextView tvProfileOfficerId = view.findViewById(R.id.tvProfileOfficerId);
                             TextView tvProfileOfficerSub = view.findViewById(R.id.tvProfileOfficerSub);
                             TextView tvCurrentStatusBadge = view.findViewById(R.id.tvCurrentStatusBadge);
                             
-                            android.content.SharedPreferences prefs = getActivity().getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
                             boolean isKannada = "kn".equals(prefs.getString("app_language", "en"));
                             
                             if (tvProfileOfficerName != null) {
                                 tvProfileOfficerName.setText(isKannada ? "ಅಧಿಕಾರಿ " + TranslationUtils.translate(name, true) : "Officer " + name);
                             }
                             if (tvProfileOfficerId != null) {
-                                tvProfileOfficerId.setText((isKannada ? "ಐಡಿ: " : "ID: ") + badgeId);
+                                tvProfileOfficerId.setText((isKannada ? "ಐಡಿ: " : "ID: ") + dbFirebaseUid);
                             }
                             if (tvProfileOfficerSub != null) {
                                 String displayRank = isKannada ? TranslationUtils.translate(rank, true) : rank;
+                                String displayRole = isKannada ? TranslationUtils.translate(role, true) : role;
+                                String station = OfficerLookup.getPoliceStation(dbFirebaseUid);
                                 String displayStation = isKannada ? TranslationUtils.translate(station, true) : station;
-                                tvProfileOfficerSub.setText(displayRank + "\n" + displayStation);
+                                String phone = OfficerLookup.getPhone(dbFirebaseUid);
+                                String detailText = isKannada ?
+                                    displayRank + " - " + displayRole + "\n" + "ಪೊಲೀಸ್ ಠಾಣೆ: " + displayStation + "\n" + "ದೂರವಾಣಿ: " + phone + "\n" + "ಇಮೇಲ್: " + email + "\n" + "ಕಾರ್ಯಕ್ಷಮತೆಯ ಸ್ಕೋರ್: " + String.format("%.0f%%", perfPct) :
+                                    displayRank + " - " + displayRole + "\n" + "Police Station: " + displayStation + "\n" + "Phone: " + phone + "\n" + "Email: " + email + "\n" + "Performance Score: " + String.format("%.0f%%", perfPct);
+                                tvProfileOfficerSub.setText(detailText);
                             }
                             if (tvCurrentStatusBadge != null) {
                                 String localizedStatus = status;
@@ -270,7 +336,12 @@ public class ProfileFragment extends Fragment {
 
             @Override
             public void onFailure(String error) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 Log.e("ProfileFragment", "Failed to fetch profile: " + error);
+                if (getActivity() == null) return;
+                Toast.makeText(getActivity(), "Failed to fetch profile from server.", Toast.LENGTH_SHORT).show();
             }
         });
     }

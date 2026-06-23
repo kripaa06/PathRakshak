@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "837847778574",
+    "project_id": "police-dispatch-ai",
+    "storage_bucket": "police-dispatch-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:837847778574:android:ffc251428ef30bdfaf835f",
+        "android_client_info": {
+          "package_name": "com.example.parkvision"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlgoVxKiro1qjZDAnBDUdRZIZG1PifK_A"
+        }
+      ],
+      "services": {
+        "appdetect_service": {
+          "status": 1
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -23,6 +23,27 @@ public class TranslationUtils {
         translationMap.put("KORAMANGALA SECTOR", "ಕೋರಮಂಗಲ ವಲಯ");
         translationMap.put("WHITEFIELD ZONE", "ವೈಟ್‌ಫೀಲ್ಡ್ ವಲಯ");
 
+        // Police Stations and Labels
+        translationMap.put("Police Station", "ಪೊಲೀಸ್ ಠಾಣೆ");
+        translationMap.put("Phone", "ದೂರವಾಣಿ");
+        translationMap.put("History Log", "ಇತಿಹಾಸ");
+        translationMap.put("Kodigehalli", "ಕೋಡಿಗೆಹಳ್ಳಿ");
+        translationMap.put("HAL Old Airport", "ಎಚ್ಎಎಲ್ ಹಳೇ ವಿಮಾನ ನಿಲ್ದಾಣ");
+        translationMap.put("Malleshwaram", "ಮಲ್ಲೇಶ್ವರಂ");
+        translationMap.put("Rajajinagar", "ರಾಜಾಜಿನಗರ");
+        translationMap.put("Upparpet", "ಉಪ್ಪಾರಪೇಟೆ");
+        translationMap.put("Hebbala", "ಹೆಬ್ಬಾಳ");
+        translationMap.put("Hulimavu", "ಹುಳಿಮಾವು");
+        translationMap.put("Chikkajala", "ಚಿಕ್ಕಜಾಲ");
+        translationMap.put("Electronic City", "ಎಲೆಕ್ಟ್ರಾನಿಕ್ ಸಿಟಿ");
+        translationMap.put("K.R. Pura", "ಕೆ.ಆರ್. ಪುರ");
+        translationMap.put("Halasuru Gate", "ಹಲಸೂರು ಗೇಟ್");
+        translationMap.put("HSR Layout", "ಎಚ್‌ಎಸ್‌ಆರ್ ಲೇಔಟ್");
+        translationMap.put("City Market", "ಸಿಟಿ ಮಾರ್ಕೆಟ್");
+        translationMap.put("Mahadevapura", "ಮಹದೇವಪುರ");
+        translationMap.put("Magadi Road", "ಮಾಗಡಿ ರಸ್ತೆ");
+
+
         // Vehicle types
         translationMap.put("Heavy Vehicle", "ಭಾರೀ ವಾಹನ");
         translationMap.put("Four Wheeler", "ನಾಲ್ಕು ಚಕ್ರದ ವಾಹನ");

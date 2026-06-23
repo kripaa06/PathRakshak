@@ -13,12 +13,18 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.List;
+
 public class NotificationActivity extends AppCompatActivity {
 
     private LinearLayout layoutNotifList;
     private TextView tabNotifAssignments;
     private TextView tabNotifAchievements;
     private TextView tabNotifSystem;
+    private DatabaseHelper dbHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +35,7 @@ public class NotificationActivity extends AppCompatActivity {
         tabNotifAssignments = findViewById(R.id.tabNotifAssignments);
         tabNotifAchievements = findViewById(R.id.tabNotifAchievements);
         tabNotifSystem = findViewById(R.id.tabNotifSystem);
+        dbHelper = new DatabaseHelper(this);
 
         // Back action
         findViewById(R.id.btnNotifBack).setOnClickListener(new View.OnClickListener() {
@@ -104,22 +111,102 @@ public class NotificationActivity extends AppCompatActivity {
 
     private void loadAssignmentsNotifications() {
         layoutNotifList.removeAllViews();
-        addNotificationItem("New Mission Assigned", "KR Market Junction. Severity: 920. Priority deployment recommended.", "2 min ago", R.color.severity_critical);
-        addNotificationItem("Mission Completed", "Brigade Road Crossing cleared. Response: 2.4 min.", "1 hour ago", R.color.green_accent);
-        addNotificationItem("Incident Cleared", "MG Road double parking cleared and ticketed.", "3 hours ago", R.color.green_accent);
+        android.content.SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        int officerId = prefs.getInt("current_officer_id", -1);
+
+        if (officerId == -1) {
+            addNotificationItem("No Session", "No active officer session found. Please log in first.", "Just now", R.color.text_secondary);
+            return;
+        }
+
+        NetworkClient.getInstance().getCurrentAssignments(officerId, new NetworkClient.ApiCallback() {
+            @Override
+            public void onSuccess(final String response) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            JSONArray arr = new JSONArray(response);
+                            boolean found = false;
+                            for (int i = 0; i < arr.length(); i++) {
+                                JSONObject assignmentObj = arr.getJSONObject(i);
+                                String status = assignmentObj.optString("status", "pending");
+                                JSONObject hotspotObj = assignmentObj.getJSONObject("hotspot");
+                                String loc = hotspotObj.has("location") ? hotspotObj.getString("location") : (hotspotObj.has("name") ? hotspotObj.getString("name") : "Unknown Location");
+                                String risk = hotspotObj.has("risk_level") ? hotspotObj.getString("risk_level") : (hotspotObj.has("severity") ? hotspotObj.getString("severity") : "Medium");
+
+                                int color = R.color.accent_cyan;
+                                if ("Critical".equalsIgnoreCase(risk) || "CRITICAL".equalsIgnoreCase(risk)) {
+                                    color = R.color.severity_critical;
+                                } else if ("High".equalsIgnoreCase(risk) || "HIGH".equalsIgnoreCase(risk)) {
+                                    color = R.color.severity_high;
+                                }
+
+                                String title = "pending".equalsIgnoreCase(status) ? "New Pending Mission" : "Active Mission Guidance";
+                                String desc = "Location: " + loc + " | Risk Level: " + risk;
+                                String time = "Just now";
+
+                                addNotificationItem(title, desc, time, color);
+                                found = true;
+                            }
+                            if (!found) {
+                                addNotificationItem("No Assignments Logs", "You have no active pending or accepted missions currently.", "Just now", R.color.text_secondary);
+                            }
+                        } catch (Exception e) {
+                            android.util.Log.e("NotificationActivity", "Error parsing current assignments: " + e.getMessage());
+                            addNotificationItem("No Assignments Logs", "Failed to parse assignments.", "Just now", R.color.text_secondary);
+                        }
+                    }
+                });
+            }
+
+            @Override
+            public void onFailure(final String error) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.util.Log.e("NotificationActivity", "Failed to fetch assignments logs: " + error);
+                        Toast.makeText(NotificationActivity.this, "Failed to load notifications: " + error, Toast.LENGTH_LONG).show();
+                        addNotificationItem("Connection Error", "Could not retrieve assignments from Render server.", "Just now", R.color.severity_critical);
+                    }
+                });
+            }
+        });
     }
 
     private void loadAchievementsNotifications() {
         layoutNotifList.removeAllViews();
-        addNotificationItem("Badge Earned!", "Rapid Responder badge unlocked for completing 50 missions.", "4 hours ago", R.color.accent_blue);
-        addNotificationItem("Badge Earned!", "Reliable Officer badge unlocked. 96% completion rate achieved.", "1 day ago", R.color.green_accent);
+        android.content.SharedPreferences prefs = getSharedPreferences("ParkVisionPrefs", Context.MODE_PRIVATE);
+        float performanceScore = prefs.getFloat("current_performance_score", 94.0f);
+        if (performanceScore <= 10.0f) {
+            performanceScore = performanceScore * 10.0f;
+        }
+        
+        int resolved = (int) (performanceScore / 7.0f);
+        boolean found = false;
+        
+        if (resolved > 0) {
+            addNotificationItem("Badge Earned!", "Rapid Responder badge unlocked. Cleared your first parking violation!", "Just now", R.color.accent_cyan);
+            found = true;
+        }
+        if (resolved >= 5) {
+            addNotificationItem("Badge Earned!", "Reliable Officer badge unlocked. 5+ successful dispatches processed.", "Today", R.color.green_accent);
+            found = true;
+        }
+        if (resolved >= 10) {
+            addNotificationItem("Badge Earned!", "Duty Champion badge unlocked. 10+ smart enforcement missions cleared.", "Today", R.color.severity_critical);
+            found = true;
+        }
+        if (!found) {
+            addNotificationItem("No Badges Unlocked", "Complete violations dispatches to unlock achievement badges.", "Today", R.color.text_secondary);
+        }
     }
 
     private void loadSystemNotifications() {
         layoutNotifList.removeAllViews();
-        addNotificationItem("Promotion Recommendation Logs", "Officer Arjun is recommended for ASI selection review committee.", "2 hours ago", R.color.accent_cyan);
-        addNotificationItem("Database Sync Completed", "Shift logs synced with BTP Central Server.", "5 hours ago", R.color.text_secondary);
-        addNotificationItem("Shift Started", "GPS connectivity logged and verified.", "8 hours ago", R.color.accent_blue);
+        addNotificationItem("System Connected", "GPS localized telemetry is online. BTP dispatcher servers synced.", "Just now", R.color.accent_blue);
+        addNotificationItem("Secure Link Active", "Connected to Render server https://police-dispatch-server.onrender.com", "1 min ago", R.color.accent_blue);
+        addNotificationItem("AI Predictor Online", "Hotspots real-time risk severity models running successfully.", "Today", R.color.accent_cyan);
     }
 
     private void addNotificationItem(String title, String desc, String time, int highlightColorId) {

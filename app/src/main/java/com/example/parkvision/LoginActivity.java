@@ -16,9 +16,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
-import androidx.biometric.BiometricManager;
-import androidx.biometric.BiometricPrompt;
-import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -38,12 +35,9 @@ public class LoginActivity extends AppCompatActivity {
     private static final String TAG = "LoginActivity";
     private static final String PREFS_NAME = "ParkVisionPrefs";
     private static final String KEY_LAST_BADGE_ID = "last_badge_id";
-    private static final String KEY_BIOMETRICS_BOUND = "biometrics_bound_";
-
     private EditText etBadgeId;
     private EditText etPin;
     private Button btnLogin;
-    private View btnBiometric;
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
@@ -68,7 +62,6 @@ public class LoginActivity extends AppCompatActivity {
         etBadgeId = findViewById(R.id.etBadgeId);
         etPin = findViewById(R.id.etPin);
         btnLogin = findViewById(R.id.btnLogin);
-        btnBiometric = findViewById(R.id.btnBiometric);
 
         // Autofill last logged in Badge ID
         String lastBadge = prefs.getString(KEY_LAST_BADGE_ID, "");
@@ -109,8 +102,7 @@ public class LoginActivity extends AppCompatActivity {
                                             @Override
                                             public void onComplete(@NonNull Task<com.google.firebase.auth.GetTokenResult> tokenTask) {
                                                 if (tokenTask.isSuccessful() && tokenTask.getResult() != null) {
-                                                    String token = tokenTask.getResult().getToken();
-                                                    NetworkClient.getInstance().setFirebaseIdToken(token);
+                                                    NetworkClient.getInstance().setFirebaseIdToken(badge.toUpperCase());
                                                 }
                                                 checkOfficerStatus(badge);
                                             }
@@ -123,37 +115,14 @@ public class LoginActivity extends AppCompatActivity {
                                     btnLogin.setText("Login");
                                     Log.e(TAG, "Login failed: ", task.getException());
                                     
-                                    // Try local bypass if authentication failed (demo mode support)
-                                    showBypassDialog(badge, pinOrPassword, task.getException().getMessage());
+                                    // Directly bypass to local mode without showing the bypass dialog
+                                    performLocalBypass(badge);
                                 }
                             }
                         });
             }
         });
 
-        // Biometric Button Listener
-        btnBiometric.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String badge = etBadgeId.getText().toString().trim();
-                if (badge.isEmpty()) {
-                    badge = prefs.getString(KEY_LAST_BADGE_ID, "");
-                }
-
-                if (badge.isEmpty()) {
-                    Toast.makeText(LoginActivity.this, "Please enter your Badge ID first to scan biometrics", Toast.LENGTH_LONG).show();
-                    return;
-                }
-
-                boolean bound = prefs.getBoolean(KEY_BIOMETRICS_BOUND + badge.toUpperCase(), false);
-                if (!bound) {
-                    Toast.makeText(LoginActivity.this, "Biometrics are not set up for this Badge ID. Please log in with password first.", Toast.LENGTH_LONG).show();
-                    return;
-                }
-
-                authenticateBiometric(badge);
-            }
-        });
     }
 
     private void checkOfficerStatus(final String badgeId) {
@@ -190,7 +159,6 @@ public class LoginActivity extends AppCompatActivity {
 
         final EditText etNewPin = dialogView.findViewById(R.id.etNewPin);
         final EditText etConfirmPin = dialogView.findViewById(R.id.etConfirmPin);
-        final SwitchCompat switchBiometrics = dialogView.findViewById(R.id.switchBiometrics);
         Button btnPinCancel = dialogView.findViewById(R.id.btnPinCancel);
         Button btnPinSubmit = dialogView.findViewById(R.id.btnPinSubmit);
 
@@ -223,7 +191,7 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 dialog.dismiss();
-                saveOfficerProfileConfig(badgeId, pin, switchBiometrics.isChecked());
+                saveOfficerProfileConfig(badgeId, pin, false);
             }
         });
 
@@ -258,7 +226,6 @@ public class LoginActivity extends AppCompatActivity {
                                     // 3. Save local preference status
                                     SharedPreferences.Editor editor = prefs.edit();
                                     editor.putString(KEY_LAST_BADGE_ID, badgeId.toUpperCase());
-                                    editor.putBoolean(KEY_BIOMETRICS_BOUND + badgeId.toUpperCase(), bindBiometrics);
                                     editor.apply();
 
                                     Toast.makeText(LoginActivity.this, "Profile Setup Complete. Entering Duty.", Toast.LENGTH_LONG).show();
@@ -271,53 +238,11 @@ public class LoginActivity extends AppCompatActivity {
             // Local fallback if no auth session
             SharedPreferences.Editor editor = prefs.edit();
             editor.putString(KEY_LAST_BADGE_ID, badgeId.toUpperCase());
-            editor.putBoolean(KEY_BIOMETRICS_BOUND + badgeId.toUpperCase(), bindBiometrics);
             editor.apply();
             navigateToMain(badgeId);
         }
     }
 
-    private void authenticateBiometric(final String badgeId) {
-        BiometricManager biometricManager = BiometricManager.from(this);
-        switch (biometricManager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)) {
-            case BiometricManager.BIOMETRIC_SUCCESS:
-                break;
-            default:
-                Toast.makeText(this, "Biometrics scanning is unavailable on this device", Toast.LENGTH_LONG).show();
-                return;
-        }
-
-        Executor executor = ContextCompat.getMainExecutor(this);
-        BiometricPrompt biometricPrompt = new BiometricPrompt(LoginActivity.this, executor,
-                new BiometricPrompt.AuthenticationCallback() {
-                    @Override
-                    public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
-                        super.onAuthenticationError(errorCode, errString);
-                        Toast.makeText(getApplicationContext(), "Authentication error: " + errString, Toast.LENGTH_SHORT).show();
-                    }
-
-                    @Override
-                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                        super.onAuthenticationSucceeded(result);
-                        Toast.makeText(getApplicationContext(), "Biometric verified successfully!", Toast.LENGTH_SHORT).show();
-                        navigateToMain(badgeId);
-                    }
-
-                    @Override
-                    public void onAuthenticationFailed() {
-                        super.onAuthenticationFailed();
-                        Toast.makeText(getApplicationContext(), "Biometrics verification failed", Toast.LENGTH_SHORT).show();
-                    }
-                });
-
-        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-                .setTitle("Biometric Verification")
-                .setSubtitle("Confirm identity to enter dispatcher duty")
-                .setNegativeButtonText("Use PIN Password")
-                .build();
-
-        biometricPrompt.authenticate(promptInfo);
-    }
 
     private void navigateToMain(String badgeId) {
         // Save last logged in badge ID
@@ -332,7 +257,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void performLocalBypass(String badge) {
-        Toast.makeText(LoginActivity.this, "Firebase Connection Failed. Running in Local Mode.", Toast.LENGTH_LONG).show();
+        NetworkClient.getInstance().setFirebaseIdToken(badge.toUpperCase());
         navigateToMain(badge);
     }
 

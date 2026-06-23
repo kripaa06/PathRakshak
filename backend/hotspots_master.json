@@ -1,0 +1,3602 @@
+[
+  {
+    "id": 1,
+    "location": "A Adugodi",
+    "lat": 12.937358966666666,
+    "lng": 77.61398931666666
+  },
+  {
+    "id": 2,
+    "location": "A Narayanapura",
+    "lat": 12.999084583140734,
+    "lng": 77.67502945411839
+  },
+  {
+    "id": 3,
+    "location": "AV Cross Road",
+    "lat": 12.9582283,
+    "lng": 77.5751383
+  },
+  {
+    "id": 4,
+    "location": "Abbigere",
+    "lat": 13.0692983,
+    "lng": 77.5037217
+  },
+  {
+    "id": 5,
+    "location": "Adakamaranahalli",
+    "lat": 13.069997179999998,
+    "lng": 77.44547304
+  },
+  {
+    "id": 6,
+    "location": "Adi Chunchanagiri Ward",
+    "lat": 12.970210128571427,
+    "lng": 77.54579114285714
+  },
+  {
+    "id": 7,
+    "location": "Adugodi",
+    "lat": 12.938042826366559,
+    "lng": 77.60525490877814
+  },
+  {
+    "id": 8,
+    "location": "Agaram",
+    "lat": 12.95434083244159,
+    "lng": 77.63119960798002
+  },
+  {
+    "id": 9,
+    "location": "Agrahara Dasarahalli",
+    "lat": 12.978779965360173,
+    "lng": 77.54303584233334
+  },
+  {
+    "id": 10,
+    "location": "Airport Area",
+    "lat": 12.958775745378151,
+    "lng": 77.66723886134454
+  },
+  {
+    "id": 11,
+    "location": "Akkalenahalli Mallena Halli",
+    "lat": 13.20121065,
+    "lng": 77.662225175
+  },
+  {
+    "id": 12,
+    "location": "Alur Village",
+    "lat": 13.067796620000001,
+    "lng": 77.44968764000001
+  },
+  {
+    "id": 13,
+    "location": "Ambalipura",
+    "lat": 12.911309277777777,
+    "lng": 77.66660325000001
+  },
+  {
+    "id": 14,
+    "location": "Anandapura",
+    "lat": 13.0241158,
+    "lng": 77.69302635
+  },
+  {
+    "id": 15,
+    "location": "Anantapura",
+    "lat": 13.116862505714286,
+    "lng": 77.57792409428572
+  },
+  {
+    "id": 16,
+    "location": "Anchepalya",
+    "lat": 13.0581289,
+    "lng": 77.4754712
+  },
+  {
+    "id": 17,
+    "location": "Anchepalya Village",
+    "lat": 13.0538151,
+    "lng": 77.4832824
+  },
+  {
+    "id": 18,
+    "location": "Andhrahalli",
+    "lat": 13.000032458333331,
+    "lng": 77.48841244166667
+  },
+  {
+    "id": 19,
+    "location": "Anekal",
+    "lat": 12.834894666666665,
+    "lng": 77.68042949333334
+  },
+  {
+    "id": 20,
+    "location": "Anjanapura",
+    "lat": 12.8787818,
+    "lng": 77.5553306
+  },
+  {
+    "id": 21,
+    "location": "Annapoorneshwari Layout",
+    "lat": 12.9497462,
+    "lng": 77.4883601
+  },
+  {
+    "id": 22,
+    "location": "Arakere",
+    "lat": 12.890583398237636,
+    "lng": 77.59855506511052
+  },
+  {
+    "id": 23,
+    "location": "Aramane Nagara",
+    "lat": 13.031332999999998,
+    "lng": 77.56522336666667
+  },
+  {
+    "id": 24,
+    "location": "Arebinnamangala",
+    "lat": 13.16602585,
+    "lng": 77.70994164999999
+  },
+  {
+    "id": 25,
+    "location": "Arehalli",
+    "lat": 12.908405,
+    "lng": 77.5381257
+  },
+  {
+    "id": 26,
+    "location": "Arisinakunte",
+    "lat": 13.198331163636363,
+    "lng": 77.70372893636363
+  },
+  {
+    "id": 27,
+    "location": "Armane Nagar",
+    "lat": 13.02727286509434,
+    "lng": 77.57607063301887
+  },
+  {
+    "id": 28,
+    "location": "Ashok Nagar",
+    "lat": 12.971739631279931,
+    "lng": 77.61224940428923
+  },
+  {
+    "id": 29,
+    "location": "Ashoka Nagara",
+    "lat": 12.940137,
+    "lng": 77.5576986
+  },
+  {
+    "id": 30,
+    "location": "Ashoka Pillar",
+    "lat": 12.939311366666667,
+    "lng": 77.58400826666666
+  },
+  {
+    "id": 31,
+    "location": "Ashokanagar",
+    "lat": 12.972600308333334,
+    "lng": 77.60402851388889
+  },
+  {
+    "id": 32,
+    "location": "Ashokapuram",
+    "lat": 13.014190466666667,
+    "lng": 77.5479889
+  },
+  {
+    "id": 33,
+    "location": "Ashwath Nagar",
+    "lat": 12.968226310169491,
+    "lng": 77.61867307966101
+  },
+  {
+    "id": 34,
+    "location": "Avalahalli",
+    "lat": 12.89954865,
+    "lng": 77.59481386666667
+  },
+  {
+    "id": 35,
+    "location": "Avalahalli South Taluka",
+    "lat": 13.03570525074627,
+    "lng": 77.73542474477611
+  },
+  {
+    "id": 36,
+    "location": "Azad Nagar",
+    "lat": 12.95711245,
+    "lng": 77.5521578
+  },
+  {
+    "id": 37,
+    "location": "BHEL Ward",
+    "lat": 12.9364762,
+    "lng": 77.6019234
+  },
+  {
+    "id": 38,
+    "location": "BR Pura",
+    "lat": 12.952159859085807,
+    "lng": 77.54075347440475
+  },
+  {
+    "id": 39,
+    "location": "BTM Layout Stage 1",
+    "lat": 12.919553336185915,
+    "lng": 77.61020489887457
+  },
+  {
+    "id": 40,
+    "location": "BTM Layout Stage 2",
+    "lat": 12.913225888921282,
+    "lng": 77.60585455072886
+  },
+  {
+    "id": 41,
+    "location": "Babusab Palya",
+    "lat": 13.019619500000001,
+    "lng": 77.65612125
+  },
+  {
+    "id": 42,
+    "location": "Babusapalya",
+    "lat": 13.021576763868731,
+    "lng": 77.6486721539504
+  },
+  {
+    "id": 43,
+    "location": "Bagalagunte",
+    "lat": 13.052567995180723,
+    "lng": 77.50242652048193
+  },
+  {
+    "id": 44,
+    "location": "Baiyappanahalli",
+    "lat": 12.98650100909091,
+    "lng": 77.64786512727272
+  },
+  {
+    "id": 45,
+    "location": "Balagere",
+    "lat": 12.938783742857142,
+    "lng": 77.71815322857142
+  },
+  {
+    "id": 46,
+    "location": "Banashankari Stage 1",
+    "lat": 12.94060019787476,
+    "lng": 77.55327874370383
+  },
+  {
+    "id": 47,
+    "location": "Banashankari Stage 2",
+    "lat": 12.913553277981652,
+    "lng": 77.57219079633028
+  },
+  {
+    "id": 48,
+    "location": "Banashankari Stage 3",
+    "lat": 12.932060559098723,
+    "lng": 77.54131548815968
+  },
+  {
+    "id": 49,
+    "location": "Banashankari Temple Ward",
+    "lat": 12.9105821,
+    "lng": 77.5727597
+  },
+  {
+    "id": 50,
+    "location": "Banaswadi",
+    "lat": 13.007984202514956,
+    "lng": 77.65812600993456
+  },
+  {
+    "id": 51,
+    "location": "Bandepalya",
+    "lat": 12.891347667748667,
+    "lng": 77.63954746974545
+  },
+  {
+    "id": 52,
+    "location": "Bandi Reddy Circle Ward",
+    "lat": 12.9920677,
+    "lng": 77.5574639
+  },
+  {
+    "id": 53,
+    "location": "Bangarappa Nagara",
+    "lat": 12.9325701,
+    "lng": 77.5277839
+  },
+  {
+    "id": 54,
+    "location": "Bannerghatta Main Road",
+    "lat": 12.895798034999999,
+    "lng": 77.599455205
+  },
+  {
+    "id": 55,
+    "location": "Bapuji Nagar",
+    "lat": 12.952891412,
+    "lng": 77.541525088
+  },
+  {
+    "id": 56,
+    "location": "Bapuji Nagar Stage 2",
+    "lat": 12.9576351,
+    "lng": 77.53898542499999
+  },
+  {
+    "id": 57,
+    "location": "Bapuji Nagara",
+    "lat": 12.954697166666667,
+    "lng": 77.5440873
+  },
+  {
+    "id": 58,
+    "location": "Basapura",
+    "lat": 12.869015500000001,
+    "lng": 77.65342493333333
+  },
+  {
+    "id": 59,
+    "location": "Basavanagudi",
+    "lat": 12.943522613141086,
+    "lng": 77.5710942459398
+  },
+  {
+    "id": 60,
+    "location": "Basaveshwara Nagar",
+    "lat": 12.993982839226872,
+    "lng": 77.53989857451135
+  },
+  {
+    "id": 61,
+    "location": "Basaveshwara Nagara",
+    "lat": 12.99342225,
+    "lng": 77.539387075
+  },
+  {
+    "id": 62,
+    "location": "Bavapura",
+    "lat": 13.196024666666666,
+    "lng": 77.69486411666666
+  },
+  {
+    "id": 63,
+    "location": "Bayanapalya",
+    "lat": 12.875543185714287,
+    "lng": 77.54369851428571
+  },
+  {
+    "id": 64,
+    "location": "Begur",
+    "lat": 12.878352416593025,
+    "lng": 77.64428219857562
+  },
+  {
+    "id": 65,
+    "location": "Begur Chikkanahalli",
+    "lat": 13.185412420920786,
+    "lng": 77.67998974996615
+  },
+  {
+    "id": 66,
+    "location": "Belathur",
+    "lat": 13.006606102418992,
+    "lng": 77.756778991259
+  },
+  {
+    "id": 67,
+    "location": "Bellandur",
+    "lat": 12.924242892779656,
+    "lng": 77.6741996901111
+  },
+  {
+    "id": 68,
+    "location": "Bellanduru",
+    "lat": 12.931891453039757,
+    "lng": 77.68619177043094
+  },
+  {
+    "id": 69,
+    "location": "Benaiganahalli",
+    "lat": 12.992546116778524,
+    "lng": 77.65269773758389
+  },
+  {
+    "id": 70,
+    "location": "Benson Town",
+    "lat": 13.000556801265823,
+    "lng": 77.60029126329114
+  },
+  {
+    "id": 71,
+    "location": "Beretana Agarhara",
+    "lat": 12.860731025,
+    "lng": 77.660103525
+  },
+  {
+    "id": 72,
+    "location": "Bettadasanapura",
+    "lat": 12.84177691923077,
+    "lng": 77.64437029615384
+  },
+  {
+    "id": 73,
+    "location": "Bettahalasur",
+    "lat": 13.16442736,
+    "lng": 77.59824982
+  },
+  {
+    "id": 74,
+    "location": "Bharath Aikya Ward",
+    "lat": 12.978607775,
+    "lng": 77.714567875
+  },
+  {
+    "id": 75,
+    "location": "Bhartiya Medical Sangha Circle",
+    "lat": 12.959630100000002,
+    "lng": 77.5754519
+  },
+  {
+    "id": 76,
+    "location": "Bhoganahalli",
+    "lat": 12.92937695,
+    "lng": 77.69496475071428
+  },
+  {
+    "id": 77,
+    "location": "Bhoopasandra",
+    "lat": 13.035132025,
+    "lng": 77.5886581
+  },
+  {
+    "id": 78,
+    "location": "Bikaspura",
+    "lat": 12.889013106846651,
+    "lng": 77.56230040346962
+  },
+  {
+    "id": 79,
+    "location": "Bilekahalli",
+    "lat": 12.899655433333335,
+    "lng": 77.60622796666667
+  },
+  {
+    "id": 80,
+    "location": "Binnypete",
+    "lat": 12.968730594294474,
+    "lng": 77.5614858697614
+  },
+  {
+    "id": 81,
+    "location": "Bommanahalli",
+    "lat": 12.906134261842794,
+    "lng": 77.63043045892827
+  },
+  {
+    "id": 82,
+    "location": "Bommasandra",
+    "lat": 12.816945969633506,
+    "lng": 77.69029241151833
+  },
+  {
+    "id": 83,
+    "location": "Bommenahalli",
+    "lat": 13.059555739999999,
+    "lng": 77.74318582
+  },
+  {
+    "id": 84,
+    "location": "Brookefield",
+    "lat": 12.964973147712419,
+    "lng": 77.71816510522876
+  },
+  {
+    "id": 85,
+    "location": "Byadarahalli",
+    "lat": 12.9872599,
+    "lng": 77.48030514999999
+  },
+  {
+    "id": 86,
+    "location": "Byadrahalli",
+    "lat": 12.985420058333332,
+    "lng": 77.47989436666667
+  },
+  {
+    "id": 87,
+    "location": "Byatarayanapura",
+    "lat": 13.069944561997227,
+    "lng": 77.58890240513176
+  },
+  {
+    "id": 88,
+    "location": "Byatarayanapura New Extension",
+    "lat": 12.95231503901336,
+    "lng": 77.54101908866242
+  },
+  {
+    "id": 89,
+    "location": "Byrasandra",
+    "lat": 12.928818873333334,
+    "lng": 77.58276754666667
+  },
+  {
+    "id": 90,
+    "location": "Byrathi",
+    "lat": 13.0571763,
+    "lng": 77.6485456
+  },
+  {
+    "id": 91,
+    "location": "CV Raman Circle",
+    "lat": 13.012386925,
+    "lng": 77.569013625
+  },
+  {
+    "id": 92,
+    "location": "CV Raman Nagar",
+    "lat": 12.99101618261268,
+    "lng": 77.6605684761516
+  },
+  {
+    "id": 93,
+    "location": "Challaghatta",
+    "lat": 12.9474033,
+    "lng": 77.64942884999999
+  },
+  {
+    "id": 94,
+    "location": "Chamarajpet",
+    "lat": 12.95952994720497,
+    "lng": 77.56411803043478
+  },
+  {
+    "id": 95,
+    "location": "Chamundi Nagar",
+    "lat": 13.0290805,
+    "lng": 77.5937914
+  },
+  {
+    "id": 96,
+    "location": "Chandni Chowk",
+    "lat": 12.985147319649327,
+    "lng": 77.6051714651658
+  },
+  {
+    "id": 97,
+    "location": "Chandra Layout",
+    "lat": 12.959206221428571,
+    "lng": 77.52000477142857
+  },
+  {
+    "id": 98,
+    "location": "Chandra Layout Stage 1",
+    "lat": 12.954461274774774,
+    "lng": 77.52041802027027
+  },
+  {
+    "id": 99,
+    "location": "Chandra Layout Stage 2",
+    "lat": 12.960819019146665,
+    "lng": 77.5282898990922
+  },
+  {
+    "id": 100,
+    "location": "Chandranagara",
+    "lat": 12.9081998,
+    "lng": 77.5702926
+  },
+  {
+    "id": 101,
+    "location": "Channasandra",
+    "lat": 12.983453645454546,
+    "lng": 77.76843704545455
+  },
+  {
+    "id": 102,
+    "location": "Cheemasandra",
+    "lat": 13.062726,
+    "lng": 77.740403
+  },
+  {
+    "id": 103,
+    "location": "Chelekere",
+    "lat": 13.0255848,
+    "lng": 77.63854715
+  },
+  {
+    "id": 104,
+    "location": "Cheluvadi Palya",
+    "lat": 12.9669225,
+    "lng": 77.5701091
+  },
+  {
+    "id": 105,
+    "location": "Chickpete",
+    "lat": 12.97011975001194,
+    "lng": 77.57733026929766
+  },
+  {
+    "id": 106,
+    "location": "Chikka Adugodi",
+    "lat": 12.9291152,
+    "lng": 77.6110271
+  },
+  {
+    "id": 107,
+    "location": "Chikka Devasandra",
+    "lat": 12.9962014,
+    "lng": 77.6938951
+  },
+  {
+    "id": 108,
+    "location": "Chikkabanahalli",
+    "lat": 13.0282733,
+    "lng": 77.7507203
+  },
+  {
+    "id": 109,
+    "location": "Chikkabanavara",
+    "lat": 13.079842433333333,
+    "lng": 77.50256653333334
+  },
+  {
+    "id": 110,
+    "location": "Chikkabellandur",
+    "lat": 12.901915120000002,
+    "lng": 77.70860187999999
+  },
+  {
+    "id": 111,
+    "location": "Chikkabettahalli",
+    "lat": 13.08339295,
+    "lng": 77.55083275000001
+  },
+  {
+    "id": 112,
+    "location": "Chikkabidarakallu",
+    "lat": 13.051831223076922,
+    "lng": 77.48867424615385
+  },
+  {
+    "id": 113,
+    "location": "Chikkagowdanapalya",
+    "lat": 12.9091656,
+    "lng": 77.5584897
+  },
+  {
+    "id": 114,
+    "location": "Chikkajala",
+    "lat": 13.167024633333334,
+    "lng": 77.63010807333333
+  },
+  {
+    "id": 115,
+    "location": "Chikkalasandra",
+    "lat": 12.9191095,
+    "lng": 77.5423725
+  },
+  {
+    "id": 116,
+    "location": "Chikkalsandra",
+    "lat": 12.910283847688309,
+    "lng": 77.55096795182529
+  },
+  {
+    "id": 117,
+    "location": "Chikkanahalli North Taluka",
+    "lat": 13.184006740517242,
+    "lng": 77.68605703189654
+  },
+  {
+    "id": 118,
+    "location": "Chikkasandra",
+    "lat": 13.071762681818182,
+    "lng": 77.50347272727272
+  },
+  {
+    "id": 119,
+    "location": "Chikkathoguru",
+    "lat": 12.865653866666667,
+    "lng": 77.6570826
+  },
+  {
+    "id": 120,
+    "location": "Chinnappanahalli",
+    "lat": 12.9661662,
+    "lng": 77.7025023
+  },
+  {
+    "id": 121,
+    "location": "Chokkanahalli",
+    "lat": 13.083756572881356,
+    "lng": 77.63705461864407
+  },
+  {
+    "id": 122,
+    "location": "Chokkasandra",
+    "lat": 13.044159060000002,
+    "lng": 77.50952658
+  },
+  {
+    "id": 123,
+    "location": "Cholurpalya",
+    "lat": 12.973054307235142,
+    "lng": 77.5501617501292
+  },
+  {
+    "id": 124,
+    "location": "Chowdeshwari Nagar",
+    "lat": 13.0009835,
+    "lng": 77.525432
+  },
+  {
+    "id": 125,
+    "location": "Chunchgatta",
+    "lat": 12.8876271,
+    "lng": 77.5708033
+  },
+  {
+    "id": 126,
+    "location": "City Market Circle",
+    "lat": 12.964022854239868,
+    "lng": 77.57702552972331
+  },
+  {
+    "id": 127,
+    "location": "Cooke Town",
+    "lat": 13.000517602380953,
+    "lng": 77.62004088571427
+  },
+  {
+    "id": 128,
+    "location": "Cottonpete",
+    "lat": 12.971803535749496,
+    "lng": 77.5707298367973
+  },
+  {
+    "id": 129,
+    "location": "Cox Town",
+    "lat": 12.995937685867242,
+    "lng": 77.617820970218
+  },
+  {
+    "id": 130,
+    "location": "D.V Gundappa Ward",
+    "lat": 12.959955396153847,
+    "lng": 77.57780052692307
+  },
+  {
+    "id": 131,
+    "location": "Da.Ra. Bendre Ward",
+    "lat": 12.981219444444443,
+    "lng": 77.55808798888889
+  },
+  {
+    "id": 132,
+    "location": "Dasarahalli",
+    "lat": 13.0426705,
+    "lng": 77.5148069
+  },
+  {
+    "id": 133,
+    "location": "Dattatreya Ward",
+    "lat": 12.99804405,
+    "lng": 77.57137565
+  },
+  {
+    "id": 134,
+    "location": "Deepanjali Nagar",
+    "lat": 12.948579666019416,
+    "lng": 77.53456631747574
+  },
+  {
+    "id": 135,
+    "location": "Deepanjali Nagara",
+    "lat": 12.943714640000001,
+    "lng": 77.53352906
+  },
+  {
+    "id": 136,
+    "location": "Devagiri Temple Ward",
+    "lat": 12.925429399999999,
+    "lng": 77.5771067
+  },
+  {
+    "id": 137,
+    "location": "Devanahalli",
+    "lat": 13.246278271428572,
+    "lng": 77.7126490547619
+  },
+  {
+    "id": 138,
+    "location": "Devanahalli taluku",
+    "lat": 13.229448328571427,
+    "lng": 77.70220685714285
+  },
+  {
+    "id": 139,
+    "location": "Devara Beesana Halli",
+    "lat": 12.932371008732453,
+    "lng": 77.69024037657766
+  },
+  {
+    "id": 140,
+    "location": "Devarachikannahalli",
+    "lat": 12.877406944827587,
+    "lng": 77.61516178965518
+  },
+  {
+    "id": 141,
+    "location": "Devarachikkanahalli",
+    "lat": 12.8889945,
+    "lng": 77.6256922
+  },
+  {
+    "id": 142,
+    "location": "Devarajeevana Halli",
+    "lat": 13.007954136,
+    "lng": 77.612924148
+  },
+  {
+    "id": 143,
+    "location": "Devasandra",
+    "lat": 13.004975,
+    "lng": 77.684873
+  },
+  {
+    "id": 144,
+    "location": "Devasthanagalu",
+    "lat": 12.9473815,
+    "lng": 77.7463023
+  },
+  {
+    "id": 145,
+    "location": "Devi Nagar",
+    "lat": 13.0472475,
+    "lng": 77.56998264285714
+  },
+  {
+    "id": 146,
+    "location": "Dharmaraya Swamy Temple Ward",
+    "lat": 12.964784102941177,
+    "lng": 77.57995945588236
+  },
+  {
+    "id": 147,
+    "location": "Dinnur",
+    "lat": 13.024788925,
+    "lng": 77.59423225
+  },
+  {
+    "id": 148,
+    "location": "Dodda Bidarakallu",
+    "lat": 13.0504017,
+    "lng": 77.4946353
+  },
+  {
+    "id": 149,
+    "location": "Dodda Bommasandra",
+    "lat": 13.059649533333333,
+    "lng": 77.55922186666668
+  },
+  {
+    "id": 150,
+    "location": "Dodda Gollarahatti",
+    "lat": 12.988113821428572,
+    "lng": 77.47390564285715
+  },
+  {
+    "id": 151,
+    "location": "Dodda Nekkundi",
+    "lat": 12.978882135294116,
+    "lng": 77.69516005294118
+  },
+  {
+    "id": 152,
+    "location": "Doddabommasandra",
+    "lat": 13.0504695,
+    "lng": 77.55346455
+  },
+  {
+    "id": 153,
+    "location": "Doddakallasandra",
+    "lat": 12.885675304183973,
+    "lng": 77.55606066620186
+  },
+  {
+    "id": 154,
+    "location": "Doddakammanahalli",
+    "lat": 12.8573862,
+    "lng": 77.5904178
+  },
+  {
+    "id": 155,
+    "location": "Doddakannelli",
+    "lat": 12.90792715498454,
+    "lng": 77.69691934049683
+  },
+  {
+    "id": 156,
+    "location": "Doddanagamangala",
+    "lat": 12.860934839999999,
+    "lng": 77.67471809999999
+  },
+  {
+    "id": 157,
+    "location": "Doddanekundi",
+    "lat": 12.97799163420596,
+    "lng": 77.69888773402337
+  },
+  {
+    "id": 158,
+    "location": "Doddanna Nagar",
+    "lat": 13.002121625000001,
+    "lng": 77.611942925
+  },
+  {
+    "id": 159,
+    "location": "Doddathogur",
+    "lat": 12.842053108095238,
+    "lng": 77.64578528523809
+  },
+  {
+    "id": 160,
+    "location": "Doddathoguru Cross Junction",
+    "lat": 12.84286948,
+    "lng": 77.644237424
+  },
+  {
+    "id": 161,
+    "location": "Domlur",
+    "lat": 12.959853323572222,
+    "lng": 77.6417297162549
+  },
+  {
+    "id": 162,
+    "location": "Domluru",
+    "lat": 12.964499116666667,
+    "lng": 77.63976290000001
+  },
+  {
+    "id": 163,
+    "location": "Dommasandra Anekal Taluka",
+    "lat": 12.88495967707646,
+    "lng": 77.74744716404861
+  },
+  {
+    "id": 164,
+    "location": "Dooravani Nagar",
+    "lat": 13.001944312256569,
+    "lng": 77.67911861909522
+  },
+  {
+    "id": 165,
+    "location": "Doresanipalya",
+    "lat": 12.8896484,
+    "lng": 77.5916645
+  },
+  {
+    "id": 166,
+    "location": "Dr Rajkumar Ward",
+    "lat": 12.978877166666669,
+    "lng": 77.5469093
+  },
+  {
+    "id": 167,
+    "location": "Dr. Puneeth Rajkumar Ward",
+    "lat": 13.0199173,
+    "lng": 77.53585945
+  },
+  {
+    "id": 168,
+    "location": "Dr. Vishnuvardhan Ward",
+    "lat": 12.97328662857143,
+    "lng": 77.53578155714285
+  },
+  {
+    "id": 169,
+    "location": "Dubasipalya",
+    "lat": 12.925076944444445,
+    "lng": 77.49884487777778
+  },
+  {
+    "id": 170,
+    "location": "Ejipura",
+    "lat": 12.946318317391304,
+    "lng": 77.62836476086956
+  },
+  {
+    "id": 171,
+    "location": "Electronic City",
+    "lat": 12.844335698119428,
+    "lng": 77.65974614984496
+  },
+  {
+    "id": 172,
+    "location": "Electronics City Phase 1",
+    "lat": 12.854744,
+    "lng": 77.6649342
+  },
+  {
+    "id": 173,
+    "location": "Essel Gardens",
+    "lat": 12.9989325,
+    "lng": 77.6631028
+  },
+  {
+    "id": 174,
+    "location": "Fort F Street",
+    "lat": 12.9583882,
+    "lng": 77.575305
+  },
+  {
+    "id": 175,
+    "location": "Fort Street",
+    "lat": 12.959368415384615,
+    "lng": 77.576151
+  },
+  {
+    "id": 176,
+    "location": "Frazer Town",
+    "lat": 12.996409087306501,
+    "lng": 77.6120889611455
+  },
+  {
+    "id": 177,
+    "location": "Freedom Fighter Ward",
+    "lat": 13.0072515,
+    "lng": 77.52674412500001
+  },
+  {
+    "id": 178,
+    "location": "GKVK Campus",
+    "lat": 13.0802993,
+    "lng": 77.5799528
+  },
+  {
+    "id": 179,
+    "location": "GM Palya",
+    "lat": 12.9742302,
+    "lng": 77.6721232
+  },
+  {
+    "id": 180,
+    "location": "Gali Anjaneya Temple Ward",
+    "lat": 12.953647236842105,
+    "lng": 77.54312802105264
+  },
+  {
+    "id": 181,
+    "location": "Gandhi Nagar",
+    "lat": 12.977586162497948,
+    "lng": 77.5776358447522
+  },
+  {
+    "id": 182,
+    "location": "Ganga Nagar",
+    "lat": 13.023474164784947,
+    "lng": 77.58859288682795
+  },
+  {
+    "id": 183,
+    "location": "Ganga Vertica Apartments",
+    "lat": 12.841167133333334,
+    "lng": 77.6494416
+  },
+  {
+    "id": 184,
+    "location": "Ganganagar",
+    "lat": 13.024100333333331,
+    "lng": 77.58509233333334
+  },
+  {
+    "id": 185,
+    "location": "Gangenahalli",
+    "lat": 13.01855795,
+    "lng": 77.5853894
+  },
+  {
+    "id": 186,
+    "location": "Garudachar Palya",
+    "lat": 12.995784672968103,
+    "lng": 77.69487424468696
+  },
+  {
+    "id": 187,
+    "location": "Garvebavi Palya",
+    "lat": 12.891190284615384,
+    "lng": 77.63773658461538
+  },
+  {
+    "id": 188,
+    "location": "Garvebhavi Palya",
+    "lat": 12.892637672264664,
+    "lng": 77.63759169708432
+  },
+  {
+    "id": 189,
+    "location": "Gavipuram",
+    "lat": 12.9477264,
+    "lng": 77.56211366666668
+  },
+  {
+    "id": 190,
+    "location": "Gavipuram Extension",
+    "lat": 12.945333362017706,
+    "lng": 77.56727957705776
+  },
+  {
+    "id": 191,
+    "location": "Gayathri Nagara",
+    "lat": 12.998041275,
+    "lng": 77.55476185
+  },
+  {
+    "id": 192,
+    "location": "Gayatri Nagar",
+    "lat": 12.99716576,
+    "lng": 77.56383894000001
+  },
+  {
+    "id": 193,
+    "location": "Geddalahalli",
+    "lat": 13.047062399999998,
+    "lng": 77.63821037
+  },
+  {
+    "id": 194,
+    "location": "Gidadakonenahalli",
+    "lat": 12.97005075,
+    "lng": 77.49567222499999
+  },
+  {
+    "id": 195,
+    "location": "Giri Nagar",
+    "lat": 12.94113918,
+    "lng": 77.54433624666667
+  },
+  {
+    "id": 196,
+    "location": "Gollarahatti",
+    "lat": 12.9871663,
+    "lng": 77.4759659
+  },
+  {
+    "id": 197,
+    "location": "Gollarapalya",
+    "lat": 12.9016641,
+    "lng": 77.63882737777777
+  },
+  {
+    "id": 198,
+    "location": "Gopalpura",
+    "lat": 12.976350235000002,
+    "lng": 77.56106202
+  },
+  {
+    "id": 199,
+    "location": "Goraguntepalya",
+    "lat": 13.019510023529412,
+    "lng": 77.5454159117647
+  },
+  {
+    "id": 200,
+    "location": "Gottamaranahalli",
+    "lat": 12.8592515,
+    "lng": 77.7030056
+  },
+  {
+    "id": 201,
+    "location": "Gottigere",
+    "lat": 12.8565534625,
+    "lng": 77.588992375
+  },
+  {
+    "id": 202,
+    "location": "Govindapura",
+    "lat": 13.0267433,
+    "lng": 77.6202403
+  },
+  {
+    "id": 203,
+    "location": "Govindarajanagar",
+    "lat": 12.9874692,
+    "lng": 77.4754015
+  },
+  {
+    "id": 204,
+    "location": "Govindpura",
+    "lat": 13.032164074999999,
+    "lng": 77.6213945375
+  },
+  {
+    "id": 205,
+    "location": "Gulimangala",
+    "lat": 12.843272071428572,
+    "lng": 77.68771287142856
+  },
+  {
+    "id": 206,
+    "location": "Gunjur",
+    "lat": 12.917994442857141,
+    "lng": 77.72748230714286
+  },
+  {
+    "id": 207,
+    "location": "HAL Layout",
+    "lat": 12.877942560344827,
+    "lng": 77.64622063965517
+  },
+  {
+    "id": 208,
+    "location": "HBR Layout",
+    "lat": 13.034847914201183,
+    "lng": 77.62513504585799
+  },
+  {
+    "id": 209,
+    "location": "HMT Ward",
+    "lat": 13.0489276125,
+    "lng": 77.5482068875
+  },
+  {
+    "id": 210,
+    "location": "HSR Layout",
+    "lat": 12.91274547827464,
+    "lng": 77.63708952602862
+  },
+  {
+    "id": 211,
+    "location": "HSR Layout Extension",
+    "lat": 12.8980258,
+    "lng": 77.6582237
+  },
+  {
+    "id": 212,
+    "location": "Hadosiddapura",
+    "lat": 12.903449149793051,
+    "lng": 77.70447188031487
+  },
+  {
+    "id": 213,
+    "location": "Halanayakana Halli",
+    "lat": 12.909083035416666,
+    "lng": 77.68633398749999
+  },
+  {
+    "id": 214,
+    "location": "Halasahalli Thippasandra",
+    "lat": 12.9376357,
+    "lng": 77.7479105
+  },
+  {
+    "id": 215,
+    "location": "Halasuru",
+    "lat": 12.974826572155491,
+    "lng": 77.62430834093571
+  },
+  {
+    "id": 216,
+    "location": "Hampi Nagar",
+    "lat": 12.965202733333333,
+    "lng": 77.53793999999999
+  },
+  {
+    "id": 217,
+    "location": "Hanumantha Nagar",
+    "lat": 12.940909579784435,
+    "lng": 77.56530401778954
+  },
+  {
+    "id": 218,
+    "location": "Hanumanthanagar",
+    "lat": 12.94276,
+    "lng": 77.55806
+  },
+  {
+    "id": 219,
+    "location": "Haralukunte Village",
+    "lat": 12.898879925,
+    "lng": 77.651180225
+  },
+  {
+    "id": 220,
+    "location": "Haralur",
+    "lat": 12.901572720374384,
+    "lng": 77.67299204590289
+  },
+  {
+    "id": 221,
+    "location": "Hebbagodi",
+    "lat": 12.8268942375,
+    "lng": 77.68225266249999
+  },
+  {
+    "id": 222,
+    "location": "Hebbal",
+    "lat": 13.037028982517366,
+    "lng": 77.58921773505888
+  },
+  {
+    "id": 223,
+    "location": "Hebbal Kempapura",
+    "lat": 13.050979152326029,
+    "lng": 77.59323934233717
+  },
+  {
+    "id": 224,
+    "location": "Hegde Nagar",
+    "lat": 13.070827594594595,
+    "lng": 77.63244165
+  },
+  {
+    "id": 225,
+    "location": "Heggadadevanapura",
+    "lat": 12.968807833333335,
+    "lng": 77.57462096666667
+  },
+  {
+    "id": 226,
+    "location": "Hemmigepura",
+    "lat": 12.9096625,
+    "lng": 77.4806236
+  },
+  {
+    "id": 227,
+    "location": "Hennur",
+    "lat": 13.038419,
+    "lng": 77.6258007
+  },
+  {
+    "id": 228,
+    "location": "Hennur Bande",
+    "lat": 13.0322983,
+    "lng": 77.63667635
+  },
+  {
+    "id": 229,
+    "location": "Hennuru",
+    "lat": 13.03945875,
+    "lng": 77.6415139
+  },
+  {
+    "id": 230,
+    "location": "Herohalli",
+    "lat": 12.98641390625,
+    "lng": 77.48795360625
+  },
+  {
+    "id": 231,
+    "location": "Hombegowda Nagar",
+    "lat": 12.937964175,
+    "lng": 77.59868665
+  },
+  {
+    "id": 232,
+    "location": "Hombegowda Nagara",
+    "lat": 12.952070777777777,
+    "lng": 77.59019301111113
+  },
+  {
+    "id": 233,
+    "location": "Hongasandra",
+    "lat": 12.8946947,
+    "lng": 77.6258581
+  },
+  {
+    "id": 234,
+    "location": "Hoodi",
+    "lat": 12.987947508025687,
+    "lng": 77.71479945606073
+  },
+  {
+    "id": 235,
+    "location": "Horamavu",
+    "lat": 13.02252184500443,
+    "lng": 77.65856606558492
+  },
+  {
+    "id": 236,
+    "location": "Hosahalli",
+    "lat": 12.967277866666665,
+    "lng": 77.5392227
+  },
+  {
+    "id": 237,
+    "location": "Hosahalli South Taluka",
+    "lat": 12.874213327777777,
+    "lng": 77.54071712222222
+  },
+  {
+    "id": 238,
+    "location": "Hosakerehalli",
+    "lat": 12.9349767,
+    "lng": 77.5365833
+  },
+  {
+    "id": 239,
+    "location": "Hosapalya",
+    "lat": 12.9000767,
+    "lng": 77.6471333
+  },
+  {
+    "id": 240,
+    "location": "Hoysala Nagara Central",
+    "lat": 12.979091944444443,
+    "lng": 77.62996666666668
+  },
+  {
+    "id": 241,
+    "location": "Hulimangala",
+    "lat": 12.841434566666665,
+    "lng": 77.6441452
+  },
+  {
+    "id": 242,
+    "location": "Hulimavu",
+    "lat": 12.877533290196078,
+    "lng": 77.59567520294117
+  },
+  {
+    "id": 243,
+    "location": "Hunasamaranahalli",
+    "lat": 13.144226556923078,
+    "lng": 77.618103498
+  },
+  {
+    "id": 244,
+    "location": "Huskur Anekal Taluka",
+    "lat": 12.8622241,
+    "lng": 77.70555279999999
+  },
+  {
+    "id": 245,
+    "location": "Huskur South Taluka",
+    "lat": 13.0567573,
+    "lng": 77.7677682
+  },
+  {
+    "id": 246,
+    "location": "IMA Circle",
+    "lat": 12.960401300000001,
+    "lng": 77.56813645
+  },
+  {
+    "id": 247,
+    "location": "ISRO Layout",
+    "lat": 12.89948,
+    "lng": 77.5587867
+  },
+  {
+    "id": 248,
+    "location": "Iblur",
+    "lat": 12.920937266666668,
+    "lng": 77.65799843333333
+  },
+  {
+    "id": 249,
+    "location": "Illpaythope",
+    "lat": 12.975806969999999,
+    "lng": 77.62629182
+  },
+  {
+    "id": 250,
+    "location": "Ilyas Nagar",
+    "lat": 12.906048016978703,
+    "lng": 77.57326055303118
+  },
+  {
+    "id": 251,
+    "location": "Indiranagar",
+    "lat": 12.970799231943438,
+    "lng": 77.64316765534498
+  },
+  {
+    "id": 252,
+    "location": "Ittamadu",
+    "lat": 12.9193671,
+    "lng": 77.5422311
+  },
+  {
+    "id": 253,
+    "location": "J.P Nagar",
+    "lat": 12.91397195,
+    "lng": 77.598040425
+  },
+  {
+    "id": 254,
+    "location": "JC Nagar",
+    "lat": 13.006769164634145,
+    "lng": 77.59327134512195
+  },
+  {
+    "id": 255,
+    "location": "JJR Nagar North",
+    "lat": 12.964294453846154,
+    "lng": 77.55567828041958
+  },
+  {
+    "id": 256,
+    "location": "JJR Nagar South",
+    "lat": 12.963740929577465,
+    "lng": 77.55695953661971
+  },
+  {
+    "id": 257,
+    "location": "JJR Nagara",
+    "lat": 12.95951955,
+    "lng": 77.553639275
+  },
+  {
+    "id": 258,
+    "location": "JP Nagar",
+    "lat": 12.9096425,
+    "lng": 77.59285120000001
+  },
+  {
+    "id": 259,
+    "location": "JP Nagar Phase 1",
+    "lat": 12.913718555221568,
+    "lng": 77.5762586948588
+  },
+  {
+    "id": 260,
+    "location": "JP Nagar Phase 2",
+    "lat": 12.912394322428732,
+    "lng": 77.58694398550975
+  },
+  {
+    "id": 261,
+    "location": "JP Nagar Phase 3",
+    "lat": 12.909885484722222,
+    "lng": 77.59679196111112
+  },
+  {
+    "id": 262,
+    "location": "JP Nagar Phase 4",
+    "lat": 12.906528433333333,
+    "lng": 77.60026146666667
+  },
+  {
+    "id": 263,
+    "location": "JP Nagar Phase 5",
+    "lat": 12.903923817475727,
+    "lng": 77.59025262427184
+  },
+  {
+    "id": 264,
+    "location": "JP Nagar Phase 6",
+    "lat": 12.902941714285715,
+    "lng": 77.58341775714287
+  },
+  {
+    "id": 265,
+    "location": "JP Nagar Phase 7",
+    "lat": 12.893098341666667,
+    "lng": 77.582352575
+  },
+  {
+    "id": 266,
+    "location": "JP Nagar Phase 8",
+    "lat": 12.867672,
+    "lng": 77.581277
+  },
+  {
+    "id": 267,
+    "location": "JP Nagar Phase 9",
+    "lat": 12.8697113,
+    "lng": 77.570015425
+  },
+  {
+    "id": 268,
+    "location": "Jai Maruthi Nagar",
+    "lat": 13.0113203,
+    "lng": 77.5343545
+  },
+  {
+    "id": 269,
+    "location": "Jakkasandra",
+    "lat": 12.916793649999999,
+    "lng": 77.6336185
+  },
+  {
+    "id": 270,
+    "location": "Jakkur",
+    "lat": 13.0679721,
+    "lng": 77.6295333
+  },
+  {
+    "id": 271,
+    "location": "Jakkuru",
+    "lat": 13.071626954878049,
+    "lng": 77.59380453048782
+  },
+  {
+    "id": 272,
+    "location": "Jalahalli",
+    "lat": 13.04903338991228,
+    "lng": 77.54288122280703
+  },
+  {
+    "id": 273,
+    "location": "Jalahalli West",
+    "lat": 13.046960984753667,
+    "lng": 77.52296730802517
+  },
+  {
+    "id": 274,
+    "location": "Jaraganahalli",
+    "lat": 12.8998571,
+    "lng": 77.572868
+  },
+  {
+    "id": 275,
+    "location": "Jaya Chamarajendra Nagara",
+    "lat": 13.0072248,
+    "lng": 77.59273937500001
+  },
+  {
+    "id": 276,
+    "location": "Jayamahal",
+    "lat": 12.99671482,
+    "lng": 77.59230357
+  },
+  {
+    "id": 277,
+    "location": "Jayamahal Extension",
+    "lat": 13.000812863492063,
+    "lng": 77.59593203492062
+  },
+  {
+    "id": 278,
+    "location": "Jayanagar",
+    "lat": 12.925824864912723,
+    "lng": 77.58429977667274
+  },
+  {
+    "id": 279,
+    "location": "Jayanagar East",
+    "lat": 12.938973043417366,
+    "lng": 77.58672697282913
+  },
+  {
+    "id": 280,
+    "location": "Jeevan Bhimanagar",
+    "lat": 12.9593273,
+    "lng": 77.6566976
+  },
+  {
+    "id": 281,
+    "location": "Jeevan Bima Nagar",
+    "lat": 12.9679948651682,
+    "lng": 77.65291531798653
+  },
+  {
+    "id": 282,
+    "location": "Jeevanahalli",
+    "lat": 13.0007628,
+    "lng": 77.6269751
+  },
+  {
+    "id": 283,
+    "location": "Jnana Bharathi",
+    "lat": 12.942151124149214,
+    "lng": 77.50263734066606
+  },
+  {
+    "id": 284,
+    "location": "Jnana Bharathi Ward",
+    "lat": 12.939715666666666,
+    "lng": 77.5062442
+  },
+  {
+    "id": 285,
+    "location": "Jnana Jyothi Nagar",
+    "lat": 12.951684499999999,
+    "lng": 77.49698125
+  },
+  {
+    "id": 286,
+    "location": "Jogpalya",
+    "lat": 12.970937183333334,
+    "lng": 77.63346595833333
+  },
+  {
+    "id": 287,
+    "location": "Journalist Colony",
+    "lat": 12.957433239655172,
+    "lng": 77.58097258275862
+  },
+  {
+    "id": 288,
+    "location": "K Kamaraj Ward",
+    "lat": 12.978284194117649,
+    "lng": 77.61622909411764
+  },
+  {
+    "id": 289,
+    "location": "K Narayanapura",
+    "lat": 13.0644366,
+    "lng": 77.6485084
+  },
+  {
+    "id": 290,
+    "location": "K.P Agrahara",
+    "lat": 12.9736102,
+    "lng": 77.551022125
+  },
+  {
+    "id": 291,
+    "location": "K.R Market",
+    "lat": 12.965131145952661,
+    "lng": 77.57490021959175
+  },
+  {
+    "id": 292,
+    "location": "K.R Pura",
+    "lat": 13.00918553,
+    "lng": 77.69634155
+  },
+  {
+    "id": 293,
+    "location": "K.S. Nissar Ahmed Ward",
+    "lat": 12.997972941309417,
+    "lng": 77.67157306911488
+  },
+  {
+    "id": 294,
+    "location": "KP Agrahara",
+    "lat": 12.974771155296482,
+    "lng": 77.55746571439704
+  },
+  {
+    "id": 295,
+    "location": "KR Main Road",
+    "lat": 12.958687999999999,
+    "lng": 77.5740495
+  },
+  {
+    "id": 296,
+    "location": "KR Puram",
+    "lat": 13.00831255611111,
+    "lng": 77.69689069318287
+  },
+  {
+    "id": 297,
+    "location": "KR Puram Extension",
+    "lat": 13.011967475,
+    "lng": 77.69873423499999
+  },
+  {
+    "id": 298,
+    "location": "Kacharakanahalli",
+    "lat": 13.016450583333333,
+    "lng": 77.62812316666667
+  },
+  {
+    "id": 299,
+    "location": "Kachohalli",
+    "lat": 12.9885855,
+    "lng": 77.472901
+  },
+  {
+    "id": 300,
+    "location": "Kadubisanahalli",
+    "lat": 12.937109210006756,
+    "lng": 77.69361738285832
+  },
+  {
+    "id": 301,
+    "location": "Kadugodi",
+    "lat": 13.002992555555556,
+    "lng": 77.75599908518518
+  },
+  {
+    "id": 302,
+    "location": "Kadugodi Plantation",
+    "lat": 12.994899294736841,
+    "lng": 77.75743779999999
+  },
+  {
+    "id": 303,
+    "location": "Kadugondanahalli",
+    "lat": 13.020261888235295,
+    "lng": 77.61588259999999
+  },
+  {
+    "id": 304,
+    "location": "Kaggadasapura",
+    "lat": 12.983539655555555,
+    "lng": 77.67932011666667
+  },
+  {
+    "id": 305,
+    "location": "Kaikondrahalli",
+    "lat": 12.912122182309448,
+    "lng": 77.67961352682997
+  },
+  {
+    "id": 306,
+    "location": "Kalasipalyam",
+    "lat": 12.960045085212844,
+    "lng": 77.579845417177
+  },
+  {
+    "id": 307,
+    "location": "Kalasipalyam New Extension",
+    "lat": 12.959893814285715,
+    "lng": 77.5800786
+  },
+  {
+    "id": 308,
+    "location": "Kalena Agrahara",
+    "lat": 12.872302673038073,
+    "lng": 77.59396887382451
+  },
+  {
+    "id": 309,
+    "location": "Kalyan Nagar",
+    "lat": 13.022467342089477,
+    "lng": 77.639036511771
+  },
+  {
+    "id": 310,
+    "location": "Kalyanagar",
+    "lat": 13.022512766666665,
+    "lng": 77.64156461666667
+  },
+  {
+    "id": 311,
+    "location": "Kamakshipalya",
+    "lat": 12.985449334207646,
+    "lng": 77.52374973313599
+  },
+  {
+    "id": 312,
+    "location": "Kamala Nagar",
+    "lat": 12.996890200000001,
+    "lng": 77.52468383333333
+  },
+  {
+    "id": 313,
+    "location": "Kammagondanahalli",
+    "lat": 13.061615438709678,
+    "lng": 77.53134933548387
+  },
+  {
+    "id": 314,
+    "location": "Kammanahalli",
+    "lat": 13.017368766666667,
+    "lng": 77.63934314444445
+  },
+  {
+    "id": 315,
+    "location": "Kammasandra Anekal Taluka",
+    "lat": 12.832960827777777,
+    "lng": 77.6831824111111
+  },
+  {
+    "id": 316,
+    "location": "Kanakanapalya",
+    "lat": 12.937715825,
+    "lng": 77.58475047499999
+  },
+  {
+    "id": 317,
+    "location": "Kannamangala",
+    "lat": 13.016988659999999,
+    "lng": 77.76156438000001
+  },
+  {
+    "id": 318,
+    "location": "Kanteerava Studio Circle",
+    "lat": 13.021077755555556,
+    "lng": 77.52842547777777
+  },
+  {
+    "id": 319,
+    "location": "Kariyammana Agrahara",
+    "lat": 12.92929287898518,
+    "lng": 77.6827946161713
+  },
+  {
+    "id": 320,
+    "location": "Kasavanahalli",
+    "lat": 12.89919067820739,
+    "lng": 77.67499720031026
+  },
+  {
+    "id": 321,
+    "location": "Kasturba Nagar",
+    "lat": 12.95664564,
+    "lng": 77.54803006
+  },
+  {
+    "id": 322,
+    "location": "Kasturi Nagar",
+    "lat": 13.0079283,
+    "lng": 77.6586976
+  },
+  {
+    "id": 323,
+    "location": "Katamnallur",
+    "lat": 13.051826199999999,
+    "lng": 77.76175313333333
+  },
+  {
+    "id": 324,
+    "location": "Kattamanallur",
+    "lat": 13.0531433,
+    "lng": 77.76183265
+  },
+  {
+    "id": 325,
+    "location": "Kattigenahalli",
+    "lat": 13.12146359393401,
+    "lng": 77.62461070456852
+  },
+  {
+    "id": 326,
+    "location": "Kavadedasarahalli",
+    "lat": 13.174255,
+    "lng": 77.7282783
+  },
+  {
+    "id": 327,
+    "location": "Kaval Byrasandra",
+    "lat": 13.0217971,
+    "lng": 77.6033956
+  },
+  {
+    "id": 328,
+    "location": "Kaveri Nagara",
+    "lat": 12.99168655,
+    "lng": 77.70874755
+  },
+  {
+    "id": 329,
+    "location": "Kaveripura",
+    "lat": 12.9866316,
+    "lng": 77.5203609
+  },
+  {
+    "id": 330,
+    "location": "Kempapura",
+    "lat": 13.044120957142857,
+    "lng": 77.61963551428572
+  },
+  {
+    "id": 331,
+    "location": "Kempegowda International Airport Devanahalli",
+    "lat": 13.197425575,
+    "lng": 77.7101693625
+  },
+  {
+    "id": 332,
+    "location": "Kempegowda Layout",
+    "lat": 13.0032488,
+    "lng": 77.52621003333333
+  },
+  {
+    "id": 333,
+    "location": "Kempegowda Nagar",
+    "lat": 12.954780566666669,
+    "lng": 77.56663036666667
+  },
+  {
+    "id": 334,
+    "location": "Kengeri",
+    "lat": 12.915071485714284,
+    "lng": 77.48782777142857
+  },
+  {
+    "id": 335,
+    "location": "Kengeri Satellite Town",
+    "lat": 12.914825701639067,
+    "lng": 77.48132067109864
+  },
+  {
+    "id": 336,
+    "location": "Kengunte Circle",
+    "lat": 12.960350681818182,
+    "lng": 77.5049058
+  },
+  {
+    "id": 337,
+    "location": "Kethamaranahalli",
+    "lat": 13.006995439024392,
+    "lng": 77.5520109902439
+  },
+  {
+    "id": 338,
+    "location": "Kodathi",
+    "lat": 12.896600428787877,
+    "lng": 77.72009503333334
+  },
+  {
+    "id": 339,
+    "location": "Kodi Chikkanahalli",
+    "lat": 12.9112621,
+    "lng": 77.6259581
+  },
+  {
+    "id": 340,
+    "location": "Kodichikkanahalli",
+    "lat": 12.89363966,
+    "lng": 77.62006312
+  },
+  {
+    "id": 341,
+    "location": "Kodigehalli",
+    "lat": 13.057892772727273,
+    "lng": 77.58288878181818
+  },
+  {
+    "id": 342,
+    "location": "Kodihalli",
+    "lat": 12.959886796187412,
+    "lng": 77.64752827355234
+  },
+  {
+    "id": 343,
+    "location": "Kodipur",
+    "lat": 12.907391156534985,
+    "lng": 77.53380452716588
+  },
+  {
+    "id": 344,
+    "location": "Kommaghatta Krishnasagara",
+    "lat": 12.898531,
+    "lng": 77.4646747
+  },
+  {
+    "id": 345,
+    "location": "Konadasapura",
+    "lat": 13.045780534,
+    "lng": 77.75023368000001
+  },
+  {
+    "id": 346,
+    "location": "Konanakunte",
+    "lat": 12.891229336923077,
+    "lng": 77.5669710076923
+  },
+  {
+    "id": 347,
+    "location": "Konena Agrahara",
+    "lat": 12.958906457142858,
+    "lng": 77.66075380714287
+  },
+  {
+    "id": 348,
+    "location": "Koramangala",
+    "lat": 12.933046599089664,
+    "lng": 77.62125362131124
+  },
+  {
+    "id": 349,
+    "location": "Kormangala East",
+    "lat": 12.9335539,
+    "lng": 77.63028905
+  },
+  {
+    "id": 350,
+    "location": "Kormangala West",
+    "lat": 12.932244463636364,
+    "lng": 77.61610501818183
+  },
+  {
+    "id": 351,
+    "location": "Kothnur Narayanapura",
+    "lat": 13.058657395652174,
+    "lng": 77.6492924978261
+  },
+  {
+    "id": 352,
+    "location": "Kottalapalya",
+    "lat": 12.9348699,
+    "lng": 77.62341976
+  },
+  {
+    "id": 353,
+    "location": "Kotthur",
+    "lat": 13.0051207375,
+    "lng": 77.6847295
+  },
+  {
+    "id": 354,
+    "location": "Krishnadevaraya ward",
+    "lat": 12.964619333333333,
+    "lng": 77.53958566666667
+  },
+  {
+    "id": 355,
+    "location": "Krishnaiahnapalya",
+    "lat": 12.9935055,
+    "lng": 77.662381
+  },
+  {
+    "id": 356,
+    "location": "Kudlu",
+    "lat": 12.887955552616859,
+    "lng": 77.64885098034433
+  },
+  {
+    "id": 357,
+    "location": "Kumaraswamy Layout",
+    "lat": 12.906812916666667,
+    "lng": 77.56044553333334
+  },
+  {
+    "id": 358,
+    "location": "Kundalahalli",
+    "lat": 12.954852333333333,
+    "lng": 77.71955626666666
+  },
+  {
+    "id": 359,
+    "location": "Kundalhalli",
+    "lat": 12.965742891992173,
+    "lng": 77.71503911877942
+  },
+  {
+    "id": 360,
+    "location": "Kurubarahalli",
+    "lat": 13.004650111111111,
+    "lng": 77.53039178888889
+  },
+  {
+    "id": 361,
+    "location": "Kushal Nagar",
+    "lat": 13.0085406,
+    "lng": 77.6133367
+  },
+  {
+    "id": 362,
+    "location": "Kuvempu Ward",
+    "lat": 12.9962316,
+    "lng": 77.56313323333333
+  },
+  {
+    "id": 363,
+    "location": "LN Puram",
+    "lat": 12.9940812,
+    "lng": 77.5635387
+  },
+  {
+    "id": 364,
+    "location": "Laggere",
+    "lat": 13.006402656807513,
+    "lng": 77.52665845117372
+  },
+  {
+    "id": 365,
+    "location": "Lakkasandra",
+    "lat": 12.937960175,
+    "lng": 77.601331225
+  },
+  {
+    "id": 366,
+    "location": "Lakshmi Devi Nagar",
+    "lat": 13.016078333333333,
+    "lng": 77.53081271666666
+  },
+  {
+    "id": 367,
+    "location": "Lingadheeranahalli Andhrahalli",
+    "lat": 12.87730265,
+    "lng": 77.53391372499999
+  },
+  {
+    "id": 368,
+    "location": "Lingarajapuram",
+    "lat": 13.010630570689655,
+    "lng": 77.62448828275862
+  },
+  {
+    "id": 369,
+    "location": "MD Pura",
+    "lat": 12.9917328,
+    "lng": 77.720472775
+  },
+  {
+    "id": 370,
+    "location": "MS Palya",
+    "lat": 13.0820885,
+    "lng": 77.5491739
+  },
+  {
+    "id": 371,
+    "location": "MSR Nagar",
+    "lat": 13.032167434210526,
+    "lng": 77.56580434473685
+  },
+  {
+    "id": 372,
+    "location": "Madanaiyakanahalli",
+    "lat": 13.059639042222223,
+    "lng": 77.46409997555556
+  },
+  {
+    "id": 373,
+    "location": "Madavara",
+    "lat": 13.0574555625,
+    "lng": 77.4712009125
+  },
+  {
+    "id": 374,
+    "location": "Madeshwara Nagar",
+    "lat": 12.987207933333332,
+    "lng": 77.4921864
+  },
+  {
+    "id": 375,
+    "location": "Madivala",
+    "lat": 12.924570602247192,
+    "lng": 77.61811013033707
+  },
+  {
+    "id": 376,
+    "location": "Madiwala",
+    "lat": 12.9249968,
+    "lng": 77.61772196666668
+  },
+  {
+    "id": 377,
+    "location": "Magadha",
+    "lat": 12.993961075,
+    "lng": 77.66276275
+  },
+  {
+    "id": 378,
+    "location": "Magadi Road Area",
+    "lat": 12.975647087153925,
+    "lng": 77.56087041192349
+  },
+  {
+    "id": 379,
+    "location": "Mahadevapura",
+    "lat": 12.997272498193917,
+    "lng": 77.67904517822006
+  },
+  {
+    "id": 380,
+    "location": "Mahalakshmi Layout",
+    "lat": 13.009133213333334,
+    "lng": 77.54327041333333
+  },
+  {
+    "id": 381,
+    "location": "Mahalakshmipuram",
+    "lat": 13.007347133838683,
+    "lng": 77.54609343477773
+  },
+  {
+    "id": 382,
+    "location": "Majestic",
+    "lat": 12.977625544634146,
+    "lng": 77.57106839390244
+  },
+  {
+    "id": 383,
+    "location": "Mallathahalli",
+    "lat": 12.964904850000002,
+    "lng": 77.5021669
+  },
+  {
+    "id": 384,
+    "location": "Malleshpalya",
+    "lat": 12.97531215,
+    "lng": 77.680330125
+  },
+  {
+    "id": 385,
+    "location": "Malleshwaram",
+    "lat": 13.001227102066666,
+    "lng": 77.57071046733333
+  },
+  {
+    "id": 386,
+    "location": "Malleshwaram West",
+    "lat": 13.010018241917376,
+    "lng": 77.56222373909975
+  },
+  {
+    "id": 387,
+    "location": "Mandalkunte Village",
+    "lat": 13.098569141666667,
+    "lng": 77.57378055833333
+  },
+  {
+    "id": 388,
+    "location": "Mangammana Palya",
+    "lat": 12.9019569,
+    "lng": 77.6388135
+  },
+  {
+    "id": 389,
+    "location": "Manjunath Nagara",
+    "lat": 12.9974589,
+    "lng": 77.54812426666666
+  },
+  {
+    "id": 390,
+    "location": "Manjunatha Nagar",
+    "lat": 13.04808412,
+    "lng": 77.49980081
+  },
+  {
+    "id": 391,
+    "location": "Manorayanapalya",
+    "lat": 13.02911455,
+    "lng": 77.6073875
+  },
+  {
+    "id": 392,
+    "location": "Marathahalli",
+    "lat": 12.956382368648583,
+    "lng": 77.70120303300197
+  },
+  {
+    "id": 393,
+    "location": "Marenahalli South",
+    "lat": 12.91058,
+    "lng": 77.58778685
+  },
+  {
+    "id": 394,
+    "location": "Marenahalli West",
+    "lat": 12.971952,
+    "lng": 77.52703
+  },
+  {
+    "id": 395,
+    "location": "Maruthi Sevanagar",
+    "lat": 13.000581419607844,
+    "lng": 77.62832279019608
+  },
+  {
+    "id": 396,
+    "location": "Mathikere",
+    "lat": 13.034412102193944,
+    "lng": 77.55708916163697
+  },
+  {
+    "id": 397,
+    "location": "Mathikere Extension",
+    "lat": 13.030992862931315,
+    "lng": 77.56036835332574
+  },
+  {
+    "id": 398,
+    "location": "Mavalli",
+    "lat": 12.952572257666667,
+    "lng": 77.58335263133333
+  },
+  {
+    "id": 399,
+    "location": "Medahalli",
+    "lat": 13.025757458064517,
+    "lng": 77.71958680967742
+  },
+  {
+    "id": 400,
+    "location": "Meenakunte",
+    "lat": 13.186244120000001,
+    "lng": 77.64065686
+  },
+  {
+    "id": 401,
+    "location": "Mudalapalya",
+    "lat": 12.97283456,
+    "lng": 77.52685871999999
+  },
+  {
+    "id": 402,
+    "location": "Muddenapalya",
+    "lat": 12.96999665,
+    "lng": 77.4919
+  },
+  {
+    "id": 403,
+    "location": "Mulki Sundar Ram Shetty Nagar",
+    "lat": 12.8940914,
+    "lng": 77.6096705
+  },
+  {
+    "id": 404,
+    "location": "Mulluru",
+    "lat": 12.9008999,
+    "lng": 77.7094503
+  },
+  {
+    "id": 405,
+    "location": "Munnekolala",
+    "lat": 12.951692903977305,
+    "lng": 77.70558765708988
+  },
+  {
+    "id": 406,
+    "location": "Munnenkolalu",
+    "lat": 12.951209161538461,
+    "lng": 77.69995926153845
+  },
+  {
+    "id": 407,
+    "location": "Murugeshpalya",
+    "lat": 12.957709464255815,
+    "lng": 77.6548908662176
+  },
+  {
+    "id": 408,
+    "location": "Muthugada Halli",
+    "lat": 13.183553748357488,
+    "lng": 77.67954023347826
+  },
+  {
+    "id": 409,
+    "location": "Muthyala Nagar",
+    "lat": 13.042785971428572,
+    "lng": 77.55098955714286
+  },
+  {
+    "id": 410,
+    "location": "Mylanahalli",
+    "lat": 13.184444733333331,
+    "lng": 77.69284566666666
+  },
+  {
+    "id": 411,
+    "location": "Mylasandra",
+    "lat": 12.948377077384992,
+    "lng": 77.50591915019594
+  },
+  {
+    "id": 412,
+    "location": "N.R Colony",
+    "lat": 12.942933333333334,
+    "lng": 77.57110161666667
+  },
+  {
+    "id": 413,
+    "location": "NIMHANS",
+    "lat": 12.938241122222223,
+    "lng": 77.59261543703704
+  },
+  {
+    "id": 414,
+    "location": "Nagadevanahalli",
+    "lat": 12.938632076470588,
+    "lng": 77.49306921764706
+  },
+  {
+    "id": 415,
+    "location": "Nagapura",
+    "lat": 13.003244188888889,
+    "lng": 77.54757930555556
+  },
+  {
+    "id": 416,
+    "location": "Nagarbhavi",
+    "lat": 12.95700196981132,
+    "lng": 77.51823425660378
+  },
+  {
+    "id": 417,
+    "location": "Nagarbhavi Stage 1",
+    "lat": 12.95934303,
+    "lng": 77.51728724
+  },
+  {
+    "id": 418,
+    "location": "Nagarbhavi Stage 2",
+    "lat": 12.967178535924933,
+    "lng": 77.5108626308311
+  },
+  {
+    "id": 419,
+    "location": "Nagartapete",
+    "lat": 12.965414142335439,
+    "lng": 77.58213990405771
+  },
+  {
+    "id": 420,
+    "location": "Nagasandra",
+    "lat": 13.047398234797297,
+    "lng": 77.49956350074324
+  },
+  {
+    "id": 421,
+    "location": "Nagashettyhalli",
+    "lat": 13.043793333333333,
+    "lng": 77.57489386666667
+  },
+  {
+    "id": 422,
+    "location": "Nagavara",
+    "lat": 13.041180409302326,
+    "lng": 77.61859769767442
+  },
+  {
+    "id": 423,
+    "location": "Nagavarapalya",
+    "lat": 12.988482175,
+    "lng": 77.6585742
+  },
+  {
+    "id": 424,
+    "location": "Nagenahalli",
+    "lat": 13.12947585,
+    "lng": 77.5718306
+  },
+  {
+    "id": 425,
+    "location": "Nalagadderanahalli",
+    "lat": 13.03155053,
+    "lng": 77.50367562
+  },
+  {
+    "id": 426,
+    "location": "Nalwadi Krishnaraja Wadiyar Ward",
+    "lat": 13.0172126,
+    "lng": 77.5502475875
+  },
+  {
+    "id": 427,
+    "location": "Nandini Layout",
+    "lat": 13.017887403365028,
+    "lng": 77.5337816045147
+  },
+  {
+    "id": 428,
+    "location": "Navarathna Agrahara",
+    "lat": 13.191205307038462,
+    "lng": 77.64619347307692
+  },
+  {
+    "id": 429,
+    "location": "Nayanda Halli",
+    "lat": 12.944635877777777,
+    "lng": 77.52643006666666
+  },
+  {
+    "id": 430,
+    "location": "Nayandahalli",
+    "lat": 12.93961490140187,
+    "lng": 77.52148374719626
+  },
+  {
+    "id": 431,
+    "location": "Neeladri Road",
+    "lat": 12.842654,
+    "lng": 77.6441265
+  },
+  {
+    "id": 432,
+    "location": "Nehru Nagar",
+    "lat": 13.055965827652733,
+    "lng": 77.59163105
+  },
+  {
+    "id": 433,
+    "location": "Nele Maheshwaramma Temple Ward",
+    "lat": 13.0454322,
+    "lng": 77.5075256
+  },
+  {
+    "id": 434,
+    "location": "New Guddadahalli",
+    "lat": 12.955840082051282,
+    "lng": 77.54613633333334
+  },
+  {
+    "id": 435,
+    "location": "New Lingarajapuram",
+    "lat": 13.006523314285715,
+    "lng": 77.6354065
+  },
+  {
+    "id": 436,
+    "location": "New Tavarekere",
+    "lat": 12.922317849999999,
+    "lng": 77.60994345
+  },
+  {
+    "id": 437,
+    "location": "New Thippasandra",
+    "lat": 12.971843936596645,
+    "lng": 77.65771468617618
+  },
+  {
+    "id": 438,
+    "location": "New Timber Yard Layout",
+    "lat": 12.953707108991406,
+    "lng": 77.54305168957141
+  },
+  {
+    "id": 439,
+    "location": "Nilsandra",
+    "lat": 12.959106073636955,
+    "lng": 77.6082121324804
+  },
+  {
+    "id": 440,
+    "location": "Okalipuram",
+    "lat": 12.9832141,
+    "lng": 77.5681182
+  },
+  {
+    "id": 441,
+    "location": "Old Baiyappanahalli",
+    "lat": 12.985685857830935,
+    "lng": 77.64473702654378
+  },
+  {
+    "id": 442,
+    "location": "Old Guddadahalli",
+    "lat": 12.959896993939395,
+    "lng": 77.55292375454545
+  },
+  {
+    "id": 443,
+    "location": "Old Okalipuram",
+    "lat": 12.98414016,
+    "lng": 77.56809048
+  },
+  {
+    "id": 444,
+    "location": "PG Halli",
+    "lat": 12.9972622,
+    "lng": 77.58056276363637
+  },
+  {
+    "id": 445,
+    "location": "Padarayanapura",
+    "lat": 12.964283395283019,
+    "lng": 77.55229461698113
+  },
+  {
+    "id": 446,
+    "location": "Padarayanpura West",
+    "lat": 12.9630814,
+    "lng": 77.5445891
+  },
+  {
+    "id": 447,
+    "location": "Padmanabhanagar",
+    "lat": 12.91450296051447,
+    "lng": 77.55712829280188
+  },
+  {
+    "id": 448,
+    "location": "Palanahalli",
+    "lat": 13.107372125724542,
+    "lng": 77.602525796502
+  },
+  {
+    "id": 449,
+    "location": "Panathur",
+    "lat": 12.936902926247775,
+    "lng": 77.69892383343505
+  },
+  {
+    "id": 450,
+    "location": "Panduranga Nagar",
+    "lat": 12.894652041860466,
+    "lng": 77.59894266046511
+  },
+  {
+    "id": 451,
+    "location": "Pantarapalya",
+    "lat": 12.94346418939394,
+    "lng": 77.52723095909091
+  },
+  {
+    "id": 452,
+    "location": "Parappana Agrahara",
+    "lat": 12.883971783333335,
+    "lng": 77.6641346
+  },
+  {
+    "id": 453,
+    "location": "Pattabhirama Nagara",
+    "lat": 12.9187423,
+    "lng": 77.58019230000001
+  },
+  {
+    "id": 454,
+    "location": "Peenya",
+    "lat": 13.032629540295357,
+    "lng": 77.51899369978902
+  },
+  {
+    "id": 455,
+    "location": "Pillanna Garden",
+    "lat": 13.010281566666668,
+    "lng": 77.61391233333333
+  },
+  {
+    "id": 456,
+    "location": "Prakash Nagar",
+    "lat": 12.991760783448276,
+    "lng": 77.55864409724138
+  },
+  {
+    "id": 457,
+    "location": "Prakash Nagara",
+    "lat": 12.992126266666666,
+    "lng": 77.55679383333333
+  },
+  {
+    "id": 458,
+    "location": "Priyadarshini Ward",
+    "lat": 12.964887166666665,
+    "lng": 77.71535841666667
+  },
+  {
+    "id": 459,
+    "location": "Pulakeshi Nagar",
+    "lat": 12.996175014285713,
+    "lng": 77.61235236428571
+  },
+  {
+    "id": 460,
+    "location": "R.T Nagar",
+    "lat": 13.020702700000001,
+    "lng": 77.59250276
+  },
+  {
+    "id": 461,
+    "location": "RMV Extension Stage 2",
+    "lat": 13.0522291,
+    "lng": 77.5681241
+  },
+  {
+    "id": 462,
+    "location": "RMV Stage 2",
+    "lat": 13.040320116242038,
+    "lng": 77.57475627802548
+  },
+  {
+    "id": 463,
+    "location": "RT Nagar",
+    "lat": 13.021031417142856,
+    "lng": 77.59305591107143
+  },
+  {
+    "id": 464,
+    "location": "RT Nagar Post",
+    "lat": 13.039650633333332,
+    "lng": 77.60833563333334
+  },
+  {
+    "id": 465,
+    "location": "Raghuvanahalli",
+    "lat": 12.88016223030303,
+    "lng": 77.5463151969697
+  },
+  {
+    "id": 466,
+    "location": "Rajaji Nagar",
+    "lat": 12.997111459337878,
+    "lng": 77.55199458848008
+  },
+  {
+    "id": 467,
+    "location": "Rajajinagara",
+    "lat": 12.98794905,
+    "lng": 77.55208785
+  },
+  {
+    "id": 468,
+    "location": "Rajamahal",
+    "lat": 12.99714,
+    "lng": 77.58880995
+  },
+  {
+    "id": 469,
+    "location": "Rajamahal Guttahalli",
+    "lat": 12.999351719999998,
+    "lng": 77.58378576
+  },
+  {
+    "id": 470,
+    "location": "Rajarajeshwari Nagar",
+    "lat": 12.927981596481915,
+    "lng": 77.51624071202329
+  },
+  {
+    "id": 471,
+    "location": "Rajarajeshwari Nagara",
+    "lat": 12.9353833,
+    "lng": 77.5178871
+  },
+  {
+    "id": 472,
+    "location": "Rajiv Gandhi Nagar",
+    "lat": 13.04843662,
+    "lng": 77.5889209
+  },
+  {
+    "id": 473,
+    "location": "Rama Mandira",
+    "lat": 12.986381285714286,
+    "lng": 77.55592935714286
+  },
+  {
+    "id": 474,
+    "location": "Ramachandrapuram",
+    "lat": 12.983463893650793,
+    "lng": 77.56211151587301
+  },
+  {
+    "id": 475,
+    "location": "Ramagondanahalli South Taluka",
+    "lat": 12.955871966666665,
+    "lng": 77.74392331666667
+  },
+  {
+    "id": 476,
+    "location": "Ramamurthi Nagar",
+    "lat": 13.019703966666667,
+    "lng": 77.67582734166668
+  },
+  {
+    "id": 477,
+    "location": "Ramaswamy Palya",
+    "lat": 13.0056678,
+    "lng": 77.5933795
+  },
+  {
+    "id": 478,
+    "location": "Ramchandrapura",
+    "lat": 13.057215915,
+    "lng": 77.54696147166666
+  },
+  {
+    "id": 479,
+    "location": "Rangegowdanadoddi",
+    "lat": 12.9656142,
+    "lng": 77.58617538
+  },
+  {
+    "id": 480,
+    "location": "Rayapuram",
+    "lat": 12.9643256,
+    "lng": 77.5558308
+  },
+  {
+    "id": 481,
+    "location": "Rayasandra",
+    "lat": 12.874446096666667,
+    "lng": 77.66643399666667
+  },
+  {
+    "id": 482,
+    "location": "Richards Town",
+    "lat": 13.002598683333334,
+    "lng": 77.61614968333333
+  },
+  {
+    "id": 483,
+    "location": "Richmond Town",
+    "lat": 12.963912157356077,
+    "lng": 77.60014145884861
+  },
+  {
+    "id": 484,
+    "location": "Rustam Bagh",
+    "lat": 12.957972482352941,
+    "lng": 77.65043884705882
+  },
+  {
+    "id": 485,
+    "location": "S.G Palya",
+    "lat": 12.931689536363637,
+    "lng": 77.60579661818181
+  },
+  {
+    "id": 486,
+    "location": "S.K Garden",
+    "lat": 12.993496933333333,
+    "lng": 77.60718533333333
+  },
+  {
+    "id": 487,
+    "location": "S.M Krishna Ward",
+    "lat": 12.97121445,
+    "lng": 77.742076525
+  },
+  {
+    "id": 488,
+    "location": "Sadashiva Nagar",
+    "lat": 13.00744855274725,
+    "lng": 77.58029117032967
+  },
+  {
+    "id": 489,
+    "location": "Sadashiva Nagara",
+    "lat": 13.008678242857144,
+    "lng": 77.5727061857143
+  },
+  {
+    "id": 490,
+    "location": "Sadduguntepalya",
+    "lat": 12.93025697724138,
+    "lng": 77.60798552574713
+  },
+  {
+    "id": 491,
+    "location": "Sagayapuram",
+    "lat": 13.0024749,
+    "lng": 77.6156502
+  },
+  {
+    "id": 492,
+    "location": "Sahakara Nagar",
+    "lat": 13.062597999956614,
+    "lng": 77.58831487649823
+  },
+  {
+    "id": 493,
+    "location": "Samadhana Nagar",
+    "lat": 13.02309,
+    "lng": 77.6125406
+  },
+  {
+    "id": 494,
+    "location": "Sampangiram Nagar",
+    "lat": 12.966118912987014,
+    "lng": 77.59158651558442
+  },
+  {
+    "id": 495,
+    "location": "Sampangirama Nagar",
+    "lat": 12.978516813846154,
+    "lng": 77.58655023846154
+  },
+  {
+    "id": 496,
+    "location": "Sampigehalli",
+    "lat": 13.0707173,
+    "lng": 77.6362488
+  },
+  {
+    "id": 497,
+    "location": "Sangama Ward",
+    "lat": 12.96927925,
+    "lng": 77.6799182
+  },
+  {
+    "id": 498,
+    "location": "Sanjay Nagar",
+    "lat": 13.034005559999999,
+    "lng": 77.57615405333333
+  },
+  {
+    "id": 499,
+    "location": "Sanjeevani Nagar",
+    "lat": 13.003522199999999,
+    "lng": 77.50420205
+  },
+  {
+    "id": 500,
+    "location": "Sannatammanahalli",
+    "lat": 13.052926613333334,
+    "lng": 77.76184499333334
+  },
+  {
+    "id": 501,
+    "location": "Sarakki",
+    "lat": 12.9114807,
+    "lng": 77.57436476666668
+  },
+  {
+    "id": 502,
+    "location": "Sarvabhouma Nagar",
+    "lat": 12.910719694836764,
+    "lng": 77.55134589180372
+  },
+  {
+    "id": 503,
+    "location": "Seegehalli",
+    "lat": 13.012466625,
+    "lng": 77.76018688214286
+  },
+  {
+    "id": 504,
+    "location": "Selection Corner Circle",
+    "lat": 13.0496012,
+    "lng": 77.5168191
+  },
+  {
+    "id": 505,
+    "location": "Seshadripuram",
+    "lat": 12.990740502561117,
+    "lng": 77.57560833062219
+  },
+  {
+    "id": 506,
+    "location": "Sevashrama",
+    "lat": 12.979414827659573,
+    "lng": 77.5678030893617
+  },
+  {
+    "id": 507,
+    "location": "Shakambarinagara",
+    "lat": 12.914501662500001,
+    "lng": 77.5772318625
+  },
+  {
+    "id": 508,
+    "location": "Shanthala Nagar",
+    "lat": 12.972342871427463,
+    "lng": 77.60156252939476
+  },
+  {
+    "id": 509,
+    "location": "Shanthinagar",
+    "lat": 12.9632219,
+    "lng": 77.599401
+  },
+  {
+    "id": 510,
+    "location": "Shanti Nagar",
+    "lat": 12.961827689068826,
+    "lng": 77.59707952550608
+  },
+  {
+    "id": 511,
+    "location": "Shivaji Nagar",
+    "lat": 12.983141758097062,
+    "lng": 77.6051443365009
+  },
+  {
+    "id": 512,
+    "location": "Shivajinagar",
+    "lat": 12.982135204511279,
+    "lng": 77.60704881278195
+  },
+  {
+    "id": 513,
+    "location": "Shivanagara",
+    "lat": 12.9897698,
+    "lng": 77.5504256
+  },
+  {
+    "id": 514,
+    "location": "Shivanasamudra Ward",
+    "lat": 12.92841324926303,
+    "lng": 77.68424524882371
+  },
+  {
+    "id": 515,
+    "location": "Siddapura",
+    "lat": 12.958113875313016,
+    "lng": 77.73199992643671
+  },
+  {
+    "id": 516,
+    "location": "SilverJubilee Park Ward",
+    "lat": 12.960603038461539,
+    "lng": 77.58497741538461
+  },
+  {
+    "id": 517,
+    "location": "Singasandra",
+    "lat": 12.88197129596851,
+    "lng": 77.64393454144293
+  },
+  {
+    "id": 518,
+    "location": "Sir M Vishweshwaraiah Nagar",
+    "lat": 12.951202066666667,
+    "lng": 77.48388326666667
+  },
+  {
+    "id": 519,
+    "location": "Sir MV Layout",
+    "lat": 12.949673784952477,
+    "lng": 77.49814333037872
+  },
+  {
+    "id": 520,
+    "location": "Sivanchetti Gardens",
+    "lat": 12.980588080446896,
+    "lng": 77.61136302553254
+  },
+  {
+    "id": 521,
+    "location": "Soladevanahalli",
+    "lat": 13.085200711764706,
+    "lng": 77.48646794117647
+  },
+  {
+    "id": 522,
+    "location": "Someshwara Nagara",
+    "lat": 12.944958583333333,
+    "lng": 77.5950823
+  },
+  {
+    "id": 523,
+    "location": "Sorahunise",
+    "lat": 12.953334527586208,
+    "lng": 77.74457204137931
+  },
+  {
+    "id": 524,
+    "location": "Sri Maramma Temple Circle",
+    "lat": 13.010890491666666,
+    "lng": 77.56902243333333
+  },
+  {
+    "id": 525,
+    "location": "Srigandada Kaval",
+    "lat": 12.984934825,
+    "lng": 77.50714735
+  },
+  {
+    "id": 526,
+    "location": "Srikanteswara Nagar",
+    "lat": 13.01464366,
+    "lng": 77.54652100000001
+  },
+  {
+    "id": 527,
+    "location": "Srinivasapur",
+    "lat": 13.1184333,
+    "lng": 77.6336836
+  },
+  {
+    "id": 528,
+    "location": "Srirampura",
+    "lat": 13.0702519,
+    "lng": 77.6223102
+  },
+  {
+    "id": 529,
+    "location": "Srirampuram",
+    "lat": 12.994901360135135,
+    "lng": 77.56450119797297
+  },
+  {
+    "id": 530,
+    "location": "St Thomas Town",
+    "lat": 13.006432,
+    "lng": 77.6239979
+  },
+  {
+    "id": 531,
+    "location": "Subedarpalya",
+    "lat": 13.0182853,
+    "lng": 77.5587631
+  },
+  {
+    "id": 532,
+    "location": "Subramanyanagara",
+    "lat": 13.011514649999999,
+    "lng": 77.55441885
+  },
+  {
+    "id": 533,
+    "location": "Subramanyapura",
+    "lat": 12.902068666666667,
+    "lng": 77.53994213333333
+  },
+  {
+    "id": 534,
+    "location": "Sultanpalya",
+    "lat": 13.02263975,
+    "lng": 77.60245875
+  },
+  {
+    "id": 535,
+    "location": "Sultanpete",
+    "lat": 12.96551643118971,
+    "lng": 77.5739706073955
+  },
+  {
+    "id": 536,
+    "location": "Sunkadakatte",
+    "lat": 12.989585130054644,
+    "lng": 77.50392533661203
+  },
+  {
+    "id": 537,
+    "location": "Sunkenahalli",
+    "lat": 12.946620083333334,
+    "lng": 77.56864916666666
+  },
+  {
+    "id": 538,
+    "location": "T Dasarahalli",
+    "lat": 13.043591616423418,
+    "lng": 77.51056689678362
+  },
+  {
+    "id": 539,
+    "location": "T.C Palya",
+    "lat": 13.006824410526315,
+    "lng": 77.68684280526315
+  },
+  {
+    "id": 540,
+    "location": "Talagattapura",
+    "lat": 12.87336075,
+    "lng": 77.54060755
+  },
+  {
+    "id": 541,
+    "location": "Tata Nagar",
+    "lat": 13.052462484210526,
+    "lng": 77.57498382105264
+  },
+  {
+    "id": 542,
+    "location": "Tavarekere",
+    "lat": 12.923881546666667,
+    "lng": 77.60980703
+  },
+  {
+    "id": 543,
+    "location": "Telagupet",
+    "lat": 12.970997967272726,
+    "lng": 77.57631816363636
+  },
+  {
+    "id": 544,
+    "location": "Thalaghattapura",
+    "lat": 12.866242950724638,
+    "lng": 77.53396802608695
+  },
+  {
+    "id": 545,
+    "location": "Thanisandra",
+    "lat": 13.047254227906977,
+    "lng": 77.62755900465116
+  },
+  {
+    "id": 546,
+    "location": "Thimmenahalli",
+    "lat": 12.9754594375,
+    "lng": 77.54571086875
+  },
+  {
+    "id": 547,
+    "location": "Thindlu",
+    "lat": 13.0734484,
+    "lng": 77.5667883
+  },
+  {
+    "id": 548,
+    "location": "Thirumenahalli North Taluka",
+    "lat": 13.086122275000001,
+    "lng": 77.63553205000001
+  },
+  {
+    "id": 549,
+    "location": "Thubarahalli",
+    "lat": 12.9586361543109,
+    "lng": 77.71660828546479
+  },
+  {
+    "id": 550,
+    "location": "Thyagarajanagar",
+    "lat": 12.93365335,
+    "lng": 77.5625433
+  },
+  {
+    "id": 551,
+    "location": "Thyagarajnagar",
+    "lat": 12.9327802,
+    "lng": 77.5572338
+  },
+  {
+    "id": 552,
+    "location": "Tilak Nagara",
+    "lat": 12.927257725,
+    "lng": 77.587767125
+  },
+  {
+    "id": 553,
+    "location": "Tippu Sultan Palace Road",
+    "lat": 12.9593777,
+    "lng": 77.575954345
+  },
+  {
+    "id": 554,
+    "location": "Tirumanahalli",
+    "lat": 13.0897608,
+    "lng": 77.6355052
+  },
+  {
+    "id": 555,
+    "location": "Ullal",
+    "lat": 12.951513299999998,
+    "lng": 77.4832097
+  },
+  {
+    "id": 556,
+    "location": "Uttarahalli",
+    "lat": 12.906542034406963,
+    "lng": 77.54474314671738
+  },
+  {
+    "id": 557,
+    "location": "V.V Puram",
+    "lat": 12.95196015,
+    "lng": 77.5789073
+  },
+  {
+    "id": 558,
+    "location": "VV Puram",
+    "lat": 12.954003746666958,
+    "lng": 77.57640095474603
+  },
+  {
+    "id": 559,
+    "location": "Vajarahalli",
+    "lat": 12.87638175,
+    "lng": 77.54439165
+  },
+  {
+    "id": 560,
+    "location": "Valliappa Nagar",
+    "lat": 12.992098718644067,
+    "lng": 77.59010618050849
+  },
+  {
+    "id": 561,
+    "location": "Valmiki Nagar",
+    "lat": 12.957931214285713,
+    "lng": 77.55360508571428
+  },
+  {
+    "id": 562,
+    "location": "Varthur",
+    "lat": 12.9452041,
+    "lng": 77.746845125
+  },
+  {
+    "id": 563,
+    "location": "Varthur Marattahalli",
+    "lat": 12.940846608421053,
+    "lng": 77.74718482210527
+  },
+  {
+    "id": 564,
+    "location": "Vasant Nagar",
+    "lat": 12.989045911660714,
+    "lng": 77.59161540806761
+  },
+  {
+    "id": 565,
+    "location": "Vasanth Nagar",
+    "lat": 12.98863364883721,
+    "lng": 77.5942820860465
+  },
+  {
+    "id": 566,
+    "location": "Vasanthapura",
+    "lat": 12.8937935,
+    "lng": 77.5677978
+  },
+  {
+    "id": 567,
+    "location": "Veerasandra",
+    "lat": 12.8326482,
+    "lng": 77.6805687
+  },
+  {
+    "id": 568,
+    "location": "Veerasandra Industrial Area",
+    "lat": 12.840472193793794,
+    "lng": 77.67694525559048
+  },
+  {
+    "id": 569,
+    "location": "Venkat Reddy Nagara",
+    "lat": 12.94592352,
+    "lng": 77.59323494
+  },
+  {
+    "id": 570,
+    "location": "Vibhootipura",
+    "lat": 12.9582278,
+    "lng": 77.6682673
+  },
+  {
+    "id": 571,
+    "location": "Victoria Layout",
+    "lat": 12.962188178571427,
+    "lng": 77.61562142142857
+  },
+  {
+    "id": 572,
+    "location": "Vidyaranyanagara",
+    "lat": 12.97140165,
+    "lng": 77.54664665
+  },
+  {
+    "id": 573,
+    "location": "Vidyaranyapura",
+    "lat": 13.078961426923078,
+    "lng": 77.55487275961538
+  },
+  {
+    "id": 574,
+    "location": "Vignan Nagar",
+    "lat": 12.9727478,
+    "lng": 77.6780262
+  },
+  {
+    "id": 575,
+    "location": "Vijaya Bank Layout",
+    "lat": 12.8765285,
+    "lng": 77.6116183
+  },
+  {
+    "id": 576,
+    "location": "Vijaya Nagar",
+    "lat": 12.973220474733084,
+    "lng": 77.54303577453733
+  },
+  {
+    "id": 577,
+    "location": "Vijaya Nagar North",
+    "lat": 12.977032155172413,
+    "lng": 77.53180634827585
+  },
+  {
+    "id": 578,
+    "location": "Vijaya Nagar Stage 2",
+    "lat": 12.965093948783373,
+    "lng": 77.53919248464035
+  },
+  {
+    "id": 579,
+    "location": "Vimanapura",
+    "lat": 12.963161666666666,
+    "lng": 77.67546706666667
+  },
+  {
+    "id": 580,
+    "location": "Vinayaka Layout",
+    "lat": 12.963270725000001,
+    "lng": 77.5111355
+  },
+  {
+    "id": 581,
+    "location": "Vinayaka Nagar",
+    "lat": 12.95106715,
+    "lng": 77.59897645000001
+  },
+  {
+    "id": 582,
+    "location": "Virupakshapura",
+    "lat": 13.065292636363637,
+    "lng": 77.57192213636364
+  },
+  {
+    "id": 583,
+    "location": "Visthar",
+    "lat": 13.0736507,
+    "lng": 77.6516437
+  },
+  {
+    "id": 584,
+    "location": "Visveshwaraiah Industrial Estate",
+    "lat": 12.979528434615386,
+    "lng": 77.70961441153847
+  },
+  {
+    "id": 585,
+    "location": "Viswamanava Kuvempu Ward",
+    "lat": 12.913632,
+    "lng": 77.6051633
+  },
+  {
+    "id": 586,
+    "location": "Vittasandra",
+    "lat": 12.845241033333332,
+    "lng": 77.64432545833334
+  },
+  {
+    "id": 587,
+    "location": "Viveka Nagar",
+    "lat": 12.951530675675675,
+    "lng": 77.62466677297297
+  },
+  {
+    "id": 588,
+    "location": "Weavers Colony",
+    "lat": 12.850623650000001,
+    "lng": 77.58811855
+  },
+  {
+    "id": 589,
+    "location": "Whitefield",
+    "lat": 12.976288864880523,
+    "lng": 77.73822720281072
+  },
+  {
+    "id": 590,
+    "location": "Wilson Garden",
+    "lat": 12.953538788253011,
+    "lng": 77.59124543915662
+  },
+  {
+    "id": 591,
+    "location": "Xavier Layout",
+    "lat": 12.96213613125,
+    "lng": 77.6147059375
+  },
+  {
+    "id": 592,
+    "location": "Yalanchenahalli",
+    "lat": 12.898430874999999,
+    "lng": 77.572188825
+  },
+  {
+    "id": 593,
+    "location": "Yediyuru",
+    "lat": 12.9354584,
+    "lng": 77.5813184
+  },
+  {
+    "id": 594,
+    "location": "Yelahanka",
+    "lat": 13.100162669911503,
+    "lng": 77.59430619070797
+  },
+  {
+    "id": 595,
+    "location": "Yelahanka New Town",
+    "lat": 13.099102847826087,
+    "lng": 77.57729766869566
+  },
+  {
+    "id": 596,
+    "location": "Yelahanka taluku",
+    "lat": 13.116954603678161,
+    "lng": 77.6162477229885
+  },
+  {
+    "id": 597,
+    "location": "Yelenahalli",
+    "lat": 12.872822475,
+    "lng": 77.6077618
+  },
+  {
+    "id": 598,
+    "location": "Yemlur",
+    "lat": 12.933940808678454,
+    "lng": 77.68235954770411
+  },
+  {
+    "id": 599,
+    "location": "Yerthiganahalli",
+    "lat": 13.199280413043477,
+    "lng": 77.6797538173913
+  },
+  {
+    "id": 600,
+    "location": "Yeshwanthpur",
+    "lat": 13.021250674386053,
+    "lng": 77.54628422493603
+  }
+]

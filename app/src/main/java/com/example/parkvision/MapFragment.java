@@ -59,8 +59,8 @@ public class MapFragment extends Fragment {
         tvMapViolationsCount = view.findViewById(R.id.tvMapViolationsCount);
         btnMapNavigate = view.findViewById(R.id.btnMapNavigate);
 
-        // Load active hotspots from SQLite
-        mapView.setHotspots(mainActivity.getDbHelper().getActiveHotspots());
+        // Load active hotspots from API
+        mapView.setHotspots(new java.util.ArrayList<InteractiveMapView.Hotspot>());
         loadHotspotsFromApi();
 
         // Check if officer is already navigating to an active task
@@ -221,22 +221,42 @@ public class MapFragment extends Fragment {
     }
 
     private void loadHotspotsFromApi() {
+        if (mainActivity != null) {
+            mainActivity.showServerLoading("Syncing City Hotspot Matrix...");
+        }
         NetworkClient.getInstance().getHotspots(new NetworkClient.ApiCallback() {
             @Override
             public void onSuccess(String response) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 try {
                     JSONArray arr = new JSONArray(response);
                     List<InteractiveMapView.Hotspot> list = new ArrayList<>();
                     for (int i = 0; i < arr.length(); i++) {
                         JSONObject obj = arr.getJSONObject(i);
-                        String name = obj.getString("name");
-                        double x = obj.getDouble("x");
-                        double y = obj.getDouble("y");
-                        String severity = obj.getString("severity");
-                        int color = obj.getInt("color");
-                        String violation = obj.getString("violation_type");
-                        String vehicle = obj.getString("vehicle_type");
-                        double impact = obj.getDouble("impact_score");
+                        String name = obj.has("location") ? obj.getString("location") : (obj.has("name") ? obj.getString("name") : "Unknown Location");
+                        double x = obj.has("lat") ? obj.getDouble("lat") : (obj.has("x") ? obj.getDouble("x") : 12.9716);
+                        double y = obj.has("lng") ? obj.getDouble("lng") : (obj.has("y") ? obj.getDouble("y") : 77.5946);
+                        String severity = obj.has("risk_level") ? obj.getString("risk_level") : (obj.has("severity") ? obj.getString("severity") : "Medium");
+                        
+                        double impact = obj.has("severity_score") ? obj.getDouble("severity_score") : (obj.has("impact_score") ? obj.getDouble("impact_score") : 5.0);
+                        
+                        int color = obj.has("color") ? obj.getInt("color") : 0xFF06D6A0;
+                        if (!obj.has("color")) {
+                            if ("Critical".equalsIgnoreCase(severity) || "CRITICAL".equalsIgnoreCase(severity)) {
+                                color = 0xFFFF4D6D;
+                            } else if ("High".equalsIgnoreCase(severity) || "HIGH".equalsIgnoreCase(severity)) {
+                                color = 0xFFFF9F1C;
+                            } else if ("Medium".equalsIgnoreCase(severity) || "MEDIUM".equalsIgnoreCase(severity)) {
+                                color = 0xFFFFD166;
+                            } else if ("Low".equalsIgnoreCase(severity) || "LOW".equalsIgnoreCase(severity)) {
+                                color = 0xFF06D6A0;
+                            }
+                        }
+                        
+                        String violation = obj.has("violation_type") ? obj.getString("violation_type") : "Illegal Parking";
+                        String vehicle = obj.has("vehicle_type") ? obj.getString("vehicle_type") : "Four Wheeler";
                         String status = obj.optString("status", "ACTIVE");
                         
                         if ("ACTIVE".equalsIgnoreCase(status) || "ASSIGNED".equalsIgnoreCase(status)) {
@@ -254,7 +274,11 @@ public class MapFragment extends Fragment {
 
             @Override
             public void onFailure(String error) {
+                if (mainActivity != null) {
+                    mainActivity.hideServerLoading();
+                }
                 Log.e("MapFragment", "Failed to fetch hotspots: " + error);
+                Toast.makeText(getContext(), "Failed to fetch hotspots: " + error, Toast.LENGTH_LONG).show();
             }
         });
     }
